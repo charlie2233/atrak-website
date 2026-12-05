@@ -1080,6 +1080,104 @@ body.three-hero-ready .floating-card {
     100% { top: 16px; opacity: 0; }
 }
 
+/* Inside HoopClips */
+#inside-hoopclips {
+  --hc-ink: #f5f2fc;
+  --hc-muted: #c0bccd;
+  --hc-line: #383641;
+  --hc-lilac: #b9a8ff;
+  scroll-margin-top: 4rem;
+  box-sizing: border-box;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 4.5vw, 4rem);
+  background: #0c0c10;
+  color: var(--hc-ink);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+#inside-hoopclips * { box-sizing: border-box; }
+#inside-hoopclips .hc-inner { max-width: 1100px; margin-inline: auto; }
+#inside-hoopclips .hc-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--hc-line);
+  border-radius: 1.25rem;
+  background: #17161d;
+}
+#inside-hoopclips .hc-copy { align-self: center; padding: clamp(1.5rem, 4vw, 3.5rem); }
+#inside-hoopclips .hc-kicker, #inside-hoopclips .hc-draft {
+  margin: 0; color: var(--hc-lilac);
+  font: 650 0.73rem/1.5 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+#inside-hoopclips h2 {
+  margin: 1rem 0 1.1rem; color: var(--hc-ink);
+  font: 700 clamp(2.8rem, 5.5vw, 5.1rem)/0.98 var(--font-sans, system-ui, sans-serif);
+  letter-spacing: -.063em; text-wrap: balance;
+}
+#inside-hoopclips h2 span { display: block; }
+#inside-hoopclips .hc-intro {
+  max-width: 33ch; margin: 0; color: var(--hc-muted); font-size: 1.03rem; line-height: 1.55;
+}
+#inside-hoopclips .hc-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-top: 1.55rem;
+}
+#inside-hoopclips .hc-editor {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hc-ink);
+  font-size: .93rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+#inside-hoopclips .hc-editor:hover { color: var(--hc-lilac); }
+#inside-hoopclips .hc-demo {
+  display: inline-flex; align-items: center; gap: .75rem;
+  min-height: 44px; padding: .68rem 1.05rem; border-radius: 2rem;
+  background: #eae4ff; color: #201637;
+  font-size: .93rem; font-weight: 680; line-height: 1.45; text-decoration: none;
+}
+#inside-hoopclips .hc-demo:hover { background: #fff; }
+#inside-hoopclips .hc-art {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; place-items: center; min-height: 25rem; margin: 0;
+  background: radial-gradient(ellipse at 52% 42%, #7766c1 0%, #524580 40%, #393356 76%, #2b2942 100%);
+}
+#inside-hoopclips .hc-art::before, #inside-hoopclips .hc-art::after {
+  content: ""; pointer-events: none; position: absolute; z-index: -1;
+  border: 1px solid #e3d4ff50; border-radius: 50%; width: 112%; aspect-ratio: 1;
+}
+#inside-hoopclips .hc-art::after { width: 82%; }
+#inside-hoopclips .hc-screen {
+  width: clamp(8.5rem, 15vw, 13.5rem); aspect-ratio: 0.51;
+  overflow: hidden; border: 3px solid #262332; border-radius: 1.35rem;
+  background: #09080e; box-shadow: 0 18px 32px #18112e73, 0 0 0 1px #b6a7d9;
+  transform: rotate(5deg);
+}
+#inside-hoopclips .hc-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+#inside-hoopclips .hc-notes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 4vw, 4rem); margin-top: 1.75rem; }
+#inside-hoopclips .hc-note { border-top: 1px solid var(--hc-line); padding-top: 1.05rem; }
+#inside-hoopclips .hc-note h3 { margin: .4rem 0 .35rem; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 650; line-height: 1.25; }
+#inside-hoopclips .hc-note a { color: var(--hc-ink); text-decoration: underline; text-decoration-color: #726688; text-underline-offset: .19em; }
+#inside-hoopclips .hc-note a:hover { color: var(--hc-lilac); }
+#inside-hoopclips .hc-note p:last-child { max-width: 51ch; margin: 0; color: var(--hc-muted); font-size: .95rem; line-height: 1.48; }
+#inside-hoopclips a:focus-visible { outline: 3px solid #dacfff; outline-offset: 4px; }
+@media (max-width: 680px) {
+  #inside-hoopclips .hc-top { grid-template-columns: 1fr; }
+  #inside-hoopclips .hc-copy { padding: 1.5rem; }
+  #inside-hoopclips h2 { margin-block: .7rem .8rem; }
+  #inside-hoopclips h2 span { display: inline; }
+  #inside-hoopclips .hc-art { min-height: 0; height: 14rem; align-items: start; }
+  #inside-hoopclips .hc-screen { width: 8.8rem; margin-top: 1.25rem; }
+  #inside-hoopclips .hc-notes { grid-template-columns: 1fr; gap: 1.15rem; margin-top: 1.45rem; }
+}
+
 /* Stats Section */
 .stats {
     padding: 80px 0;
