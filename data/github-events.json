@@ -202,8 +202,18 @@
       "ref": "refs/heads/main",
       "head": "dc7a42571963f50337012bbe1229852268c541bf",
       "before": "d6ddc911a230dbc82caacd216f4641659e5af673",
-      "distinct_size": 18,
+      "distinct_size": 19,
       "commits": [
+        {
+          "sha": "add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7",
+          "message": "Withdraw the obsolete HoopClips Mac installer",
+          "url": "https://github.com/charlie2233/atrak-website/commit/add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7"
+        },
+        {
+          "sha": "7a3cda47ee2405f23cedbadeb54f16880e5cb53b",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/7a3cda47ee2405f23cedbadeb54f16880e5cb53b"
+        },
         {
           "sha": "9dd4f9187118a0453431dd8e1725db9100cfb0c0",
           "message": "chore: update GitHub data [skip ci]",
@@ -288,11 +298,6 @@
           "sha": "ae4318ea2939ce20bcb70c9e4cbc3e9efd39d187",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/ae4318ea2939ce20bcb70c9e4cbc3e9efd39d187"
-        },
-        {
-          "sha": "76c030e5b99402633dae35471e446e7d13283395",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/76c030e5b99402633dae35471e446e7d13283395"
         }
       ]
     },
