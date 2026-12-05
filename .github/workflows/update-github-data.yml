@@ -95,7 +95,9 @@ jobs:
 
           path = Path(sys.argv[1])
           data = json.loads(path.read_text(encoding="utf-8"))
-          print(len(data) if isinstance(data, list) else 0)
+          if not isinstance(data, list):
+              raise SystemExit("GitHub returned an invalid list response")
+          print(len(data))
           PY
           )
             if [ "${count}" -lt 100 ]; then
@@ -122,7 +124,7 @@ jobs:
           repos = []
           seen = set()
           for repo in raw:
-              if not isinstance(repo, dict):
+              if not isinstance(repo, dict) or repo.get("private") is not False or repo.get("visibility", "public") != "public":
                   continue
               owner = (repo.get("owner") or {}).get("login")
               full_name = repo.get("full_name") or ""
@@ -139,12 +141,12 @@ jobs:
           PY
 
           # Fetch recent events (pushes, releases, etc.)
-          for page in $(seq 1 10); do
+          for page in 1 2 3; do
             curl -fsSL "${AUTH_HEADER[@]}" \
               -H "Accept: application/vnd.github+json" \
               -H "X-GitHub-Api-Version: 2022-11-28" \
               "${API_BASE}/users/${USERNAME}/events/public?per_page=100&page=${page}" \
-              > "data/_events_${page}.json" || echo "[]" > "data/_events_${page}.json"
+              > "data/_events_${page}.json"
             count=$(python3 - <<'PY' "data/_events_${page}.json"
           import json
           import sys
@@ -152,7 +154,9 @@ jobs:
 
           path = Path(sys.argv[1])
           data = json.loads(path.read_text(encoding="utf-8"))
-          print(len(data) if isinstance(data, list) else 0)
+          if not isinstance(data, list):
+              raise SystemExit("GitHub returned an invalid list response")
+          print(len(data))
           PY
           )
             if [ "${count}" -lt 100 ]; then
@@ -168,16 +172,11 @@ jobs:
           events = []
           for file_name in sorted(glob.glob("data/_events_*.json")):
               path = Path(file_name)
-              try:
-                  data = json.loads(path.read_text(encoding="utf-8"))
-                  if isinstance(data, list):
-                      events.extend(data)
-              except Exception:
-                  pass
-              try:
-                  path.unlink()
-              except Exception:
-                  pass
+              data = json.loads(path.read_text(encoding="utf-8"))
+              if not isinstance(data, list):
+                  raise SystemExit("GitHub returned invalid public events")
+              events.extend(data)
+              path.unlink()
 
           Path("data/github-events.json").write_text(json.dumps(events, indent=2) + "\n", encoding="utf-8")
           PY
@@ -239,12 +238,9 @@ jobs:
           # valid optional PAT exists; otherwise keep the weekly log alive from
           # public events plus public commits.
           events_path = Path("data/github-events.json")
-          try:
-              events = json.loads(events_path.read_text(encoding="utf-8"))
-          except Exception:
-              events = []
+          events = json.loads(events_path.read_text(encoding="utf-8"))
           if not isinstance(events, list):
-              events = []
+              raise SystemExit("Expected cached public events to be a list")
 
           now = datetime.datetime.utcnow().replace(microsecond=0)
           week_ago = now - datetime.timedelta(days=7)
@@ -271,13 +267,17 @@ jobs:
                   continue
               since = urllib.parse.quote(week_ago.isoformat() + "Z", safe="")
               until = urllib.parse.quote(now.isoformat() + "Z", safe="")
-              try:
-                  commits_response = fetch_json(f"{api_base}/repos/{full_name}/commits?since={since}&until={until}&per_page=100")
-              except Exception as e:
-                  print(f"Failed to enrich commits for {full_name}: {e}")
-                  continue
-              if not isinstance(commits_response, list):
-                  continue
+              commits_response = []
+              page = 1
+              while True:
+                  batch = fetch_json(f"{api_base}/repos/{full_name}/commits?since={since}&until={until}&per_page=100&page={page}")
+                  if not isinstance(batch, list):
+                      raise SystemExit(f"Expected public commits for {full_name}")
+                  commits_response.extend(batch)
+                  if len(batch) < 100:
+                      break
+                  page += 1
+
               commit_summaries = []
               for commit in commits_response[:20]:
                   if not isinstance(commit, dict):
@@ -386,7 +386,9 @@ jobs:
                   with urllib.request.urlopen(req, timeout=30) as resp:
                       data = json.load(resp)
 
-                  cc = (data or {}).get("data", {}).get("user", {}).get("contributionsCollection", {}) or {}
+                  cc = (data.get("data") or {}).get("user", {}).get("contributionsCollection") or {}
+                  if data.get("errors") or not isinstance(cc.get("totalCommitContributions"), int):
+                      raise ValueError("Contribution totals unavailable")
                   weekly_stats = {
                       "updatedAt": meta["updatedAt"],
                       "from": week_ago.isoformat() + "Z",
@@ -405,66 +407,20 @@ jobs:
               existing_weekly = json.loads(weekly_path.read_text(encoding="utf-8"))
           except Exception:
               existing_weekly = {}
-          if isinstance(existing_weekly, dict) and existing_weekly.get("source") == "local-git-refresh":
+          local_end = parse_dt(existing_weekly.get("to")) if isinstance(existing_weekly, dict) else None
+          if local_end and existing_weekly.get("source") == "local-git-refresh" and datetime.timedelta(0) <= now - local_end <= datetime.timedelta(days=1):
               print("Preserving local weekly stats; GitHub Actions cannot observe checked-out local repos.")
               weekly_stats = existing_weekly
 
           weekly_path.write_text(json.dumps(weekly_stats, indent=2) + "\n", encoding="utf-8")
 
-          # Fetch recent releases across repos (for the website "Latest releases" UI)
-          candidates = [
-              r for r in repos
-              if isinstance(r, dict) and r.get("full_name") and not r.get("fork")
-          ]
-          candidates.sort(key=lambda r: r.get("pushed_at") or "", reverse=True)
-
-          releases = []
-          for repo in candidates:
-              full_name = repo.get("full_name")
-              if not full_name:
-                  continue
-              try:
-                  rels = fetch_json(f"{api_base}/repos/{full_name}/releases?per_page=5")
-              except Exception as e:
-                  print(f"Failed to fetch releases for {full_name}: {e}")
-                  continue
-              if not isinstance(rels, list):
-                  continue
-              for rel in rels:
-                  if not isinstance(rel, dict):
-                      continue
-                  assets = []
-                  for asset in rel.get("assets") or []:
-                      if not isinstance(asset, dict):
-                          continue
-                      assets.append({
-                          "name": asset.get("name") or "",
-                          "download_url": asset.get("browser_download_url") or "",
-                          "size": int(asset.get("size") or 0),
-                          "download_count": int(asset.get("download_count") or 0),
-                      })
-                  releases.append({
-                      "repo": full_name,
-                      "name": rel.get("name") or "",
-                      "tag": rel.get("tag_name") or "",
-                      "url": rel.get("html_url") or "",
-                      "published_at": rel.get("published_at") or "",
-                      "draft": bool(rel.get("draft")),
-                      "prerelease": bool(rel.get("prerelease")),
-                      "zipball_url": rel.get("zipball_url") or "",
-                      "tarball_url": rel.get("tarball_url") or "",
-                      "assets": assets,
-                  })
-
-          releases.sort(key=lambda r: r.get("published_at") or "", reverse=True)
-          Path("data/github-releases.json").write_text(json.dumps(releases, indent=2) + "\n", encoding="utf-8")
-
           print(f"Repos fetched: {len(repos)}")
           print(f"Total stars: {total_stars}")
           print(f"Languages: {len(languages)}")
           print(f"Updated at (UTC): {meta['updatedAt']}")
-          print(f"Releases fetched: {len(releases)}")
           PY
+
+          node scripts/refresh-github-live.mjs --releases-only
       
       - name: Commit and push changes
         env:
@@ -475,7 +431,7 @@ jobs:
 
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/
+          git add data/github-{events,meta,releases,repos,weekly}.json data/last-updated.txt
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else

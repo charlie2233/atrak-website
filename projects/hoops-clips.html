@@ -110,7 +110,6 @@
                             <span class="hero-badge">Docker</span>
                             <span class="hero-badge">GPU optional</span>
                             <span class="hero-badge">Official site live</span>
-                            <span class="hero-badge">macOS 11.5+</span>
                         </div>
                     </div>
                     <aside class="project-hero-panel glass-card">
@@ -138,7 +137,7 @@
                             </div>
                         </div>
                         <div class="hero-panel-footer">
-                            <span class="panel-pill">Docker-ready</span>
+                            <span class="panel-pill">Dockerfile available</span>
                             <span class="panel-pill">GPU optional</span>
                         </div>
                     </aside>
@@ -160,7 +159,7 @@
                         <span class="link-icon">?</span> Support
                     </a>
                     <a href="../index.html?tab=apply#contact" class="link-btn">
-                        <span class="link-icon">🔒</span> Request Access
+                        <span class="link-icon">🔒</span> Request Mac beta access
                     </a>
                     <a href="#backend" class="link-btn">
                         <span class="link-icon">🛰</span> API & Backend
@@ -270,7 +269,7 @@
                         </div>
                         <div class="glass-card impact-card">
                             <div class="impact-number">Open</div>
-                            <div class="impact-label">Source available on GitHub</div>
+                            <div class="impact-label">Server source available on GitHub</div>
                         </div>
                     </div>
                     <div class="glass-card">
@@ -343,112 +342,36 @@
                     </div>
                 </section>
 
-                <!-- How to Run -->
                 <section id="run" class="project-section">
-                    <h2 class="project-section-title">🚀 Run or Install</h2>
-                    <div class="glass-card">
-                        <div class="run-tabs">
-                            <div class="run-tab active" data-tab="docker"><span class="tab-icon">🐳</span>Docker (Recommended)</div>
-                            <div class="run-tab" data-tab="mac"><span class="tab-icon"></span>Mac Installer</div>
-                            <div class="run-tab" data-tab="source"><span class="tab-icon">💻</span>From Source</div>
-                        </div>
-                        <div class="run-content" id="docker-content">
-                            <h4>Run with Docker</h4>
-                            <pre class="code-block"><code># Pull the image
-docker pull charlie2233/hoops-clips:latest
-
-# Run the server
-docker run -p 8787:8787 -v ./videos:/app/input charlie2233/hoops-clips
-
-# Send a video for processing
-curl -X POST http://localhost:8787/api/ai/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"videoUrl":"https://example.com/game.mp4"}'</code></pre>
-                            <p class="note">Requires Docker and ~8GB disk space for model weights.</p>
-                        </div>
-                        <div class="run-content hidden" id="mac-content">
-                            <h4>macOS Internal Beta</h4>
-                            <p>The native Mac app is currently distributed only to approved internal testers. The obsolete public Rork Companion installer is no longer offered as a HoopClips build.</p>
-                            <div class="backend-meta" style="margin-top: 1rem;">
-                                <div class="backend-row">
-                                    <span class="backend-label">Version</span>
-                                    <span class="backend-value">Internal beta</span>
-                                </div>
-                                <div class="backend-row">
-                                    <span class="backend-label">Minimum macOS</span>
-                                    <span class="backend-value">See the current internal build notes</span>
-                                </div>
-                                <div class="backend-row">
-                                    <span class="backend-label">Product site</span>
-                                    <span class="backend-value"><a href="https://hoopclips.com" target="_blank" rel="noopener noreferrer">hoopclips.com</a></span>
-                                </div>
-                                <div class="backend-row">
-                                    <span class="backend-label">Distribution</span>
-                                    <span class="backend-value">Approved internal testers only</span>
-                                </div>
+                    <h2 class="project-section-title">Get started with HoopClips</h2>
+                    <div class="backend-grid">
+                        <div class="glass-card backend-card">
+                            <h3>Browser editor</h3>
+                            <p>Open a game video, mark where each play starts and ends, then review your clips in the browser.</p>
+                            <div class="backend-actions">
+                                <a class="btn btn-primary btn-sm" href="../apps/hoopsclips/">Open browser editor</a>
                             </div>
-                            <div class="backend-actions" style="margin-top: 1rem;">
-                                <a class="btn btn-primary btn-sm" href="../index.html?tab=apply#contact">Request Internal Beta Access</a>
-                                <a class="btn btn-secondary btn-sm" href="../apps/hoopsclips/support.html">HoopClips Support</a>
-                            </div>
-                            <p class="note">The native app uses the canonical HoopClips identity and cloud-only analysis, edit planning, and final rendering.</p>
                         </div>
-                        <div class="run-content hidden" id="source-content">
-                            <h4>Build from Source</h4>
-                            <pre class="code-block"><code># Clone the repository
-git clone https://github.com/charlie2233/Basketball_action_recoginition_sever.git
-cd Basketball_action_recoginition_sever
-
-# Create virtual environment
-python -m venv venv && source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Download model weights
-python scripts/download_weights.py
-
-# Run the server
-uvicorn ai_server:app --host 0.0.0.0 --port 8787</code></pre>
-                            <p class="note">Requires Python 3.9+, CUDA 11.8+ for GPU acceleration.</p>
+                        <div class="glass-card backend-card" id="mac-content">
+                            <h3>Mac internal beta</h3>
+                            <p>The native Mac app is available to approved testers. To request an invitation, mention the HoopClips Mac beta in the message field on Atrak’s contact form.</p>
+                            <div class="backend-actions">
+                                <a class="btn btn-primary btn-sm" href="../index.html?tab=apply#contact">Request Mac beta access</a>
+                                <a class="btn btn-secondary btn-sm" href="../apps/hoopsclips/support.html">HoopClips support</a>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Backend -->
                 <section id="backend" class="project-section">
-                    <h2 class="project-section-title">🛰 Backend & API</h2>
+                    <h2 class="project-section-title">🛰 Backend &amp; API</h2>
                     <div class="backend-grid">
-                        <div class="glass-card backend-card">
-                            <div class="backend-status">
-                                <span class="status-dot status-off" id="hoops-backend-status"></span>
-                                <div>
-                                    <h3>Live API</h3>
-                                    <p id="hoops-backend-status-text">Not connected yet. Add your Google Cloud URL to enable.</p>
-                                </div>
-                            </div>
-                            <div class="backend-meta">
-                                <div class="backend-row">
-                                    <span class="backend-label">Base URL</span>
-                                    <span class="backend-value" id="hoops-backend-url">Not configured</span>
-                                </div>
-                                <div class="backend-row">
-                                    <span class="backend-label">Cloud Run service</span>
-                                    <span class="backend-value">basketball-ai-server</span>
-                                </div>
-                                <div class="backend-row">
-                                    <span class="backend-label">Cloud Run port</span>
-                                    <span class="backend-value">8080 (internal)</span>
-                                </div>
-                                <div class="backend-row">
-                                    <span class="backend-label">Local dev port</span>
-                                    <span class="backend-value">8787</span>
-                                </div>
-                            </div>
+                        <div class="glass-card backend-card" id="source-content">
+                            <h3>Public inference server</h3>
+                            <p>The backend’s GitHub repository contains the FastAPI service and its Dockerfile. The deployment guide explains how to supply the trained model checkpoint and configure the service.</p>
                             <div class="backend-actions">
-                                <a class="btn btn-secondary btn-sm" id="hoops-backend-link" href="#" target="_blank" rel="noopener noreferrer">Open API</a>
-                                <a class="btn btn-secondary btn-sm" id="hoops-health-link" href="#" target="_blank" rel="noopener noreferrer">Health Check</a>
-                                <a class="btn btn-secondary btn-sm" href="../index.html?tab=apply#contact">Request Repo Access</a>
+                                <a class="btn btn-primary btn-sm" id="docker-content" href="https://github.com/charlie2233/Basketball_action_recoginition_sever/blob/main/CLOUD_SETUP.md">Deployment guide on GitHub</a>
+                                <a class="btn btn-secondary btn-sm" href="https://github.com/charlie2233/Basketball_action_recoginition_sever">View server source</a>
                             </div>
                         </div>
                         <div class="glass-card backend-card">
@@ -463,7 +386,7 @@ uvicorn ai_server:app --host 0.0.0.0 --port 8787</code></pre>
                             </div>
                             <div class="api-endpoint">
                                 <code>GET /health</code>
-                                <p>Health check endpoint used by Cloud Run.</p>
+                                <p>Check the status of a running server.</p>
                             </div>
                             <div class="api-example">
                                 <span class="api-example-title">Sample Request</span>
@@ -544,8 +467,8 @@ uvicorn ai_server:app --host 0.0.0.0 --port 8787</code></pre>
                         </div>
                         <div class="glass-card feature-card">
                             <span class="feature-icon">🐳</span>
-                            <h4>Docker Ready</h4>
-                            <p>One-command deployment with all dependencies bundled.</p>
+                            <h4>Docker deployment</h4>
+                            <p>The server includes a Dockerfile. Its deployment guide covers model weights and runtime configuration.</p>
                         </div>
                     </div>
                 </section>
@@ -568,7 +491,7 @@ uvicorn ai_server:app --host 0.0.0.0 --port 8787</code></pre>
                         </div>
                         <div class="glass-card metric-card">
                             <div class="metric-value">Open</div>
-                            <div class="metric-label">Source on GitHub</div>
+                            <div class="metric-label">Server source on GitHub</div>
                         </div>
                     </div>
                     <div class="glass-card">
@@ -638,8 +561,8 @@ uvicorn ai_server:app --host 0.0.0.0 --port 8787</code></pre>
                             <div class="credit-item">
                                 <strong>Server Repo</strong>
                                 <p>
-                                    <a href="../index.html?tab=apply#contact">
-                                        Basketball_action_recoginition_sever (private)
+                                    <a href="https://github.com/charlie2233/Basketball_action_recoginition_sever">
+                                        Public server repository on GitHub
                                     </a>
                                     <span class="credit-note">by hkair (original author)</span>
                                 </p>
@@ -682,7 +605,7 @@ uvicorn ai_server:app --host 0.0.0.0 --port 8787</code></pre>
                         <a href="../apps/hoopsclips/privacy.html">Privacy</a>
                         <a href="../apps/hoopsclips/terms.html">Terms</a>
                         <a href="../apps/hoopsclips/support.html">Support</a>
-                        <a href="../index.html?tab=apply#contact">Request Access</a>
+                        <a href="../index.html?tab=apply#contact">Request Mac beta access</a>
                         <a href="../releases.html">Release Notes</a>
                     </div>
                 </div>

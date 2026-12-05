@@ -696,25 +696,6 @@ const getImpactWeeklyStatsSourceLabel = (stats) => {
     return 'Weekly cache';
 };
 
-const getWeeklyCommitDescription = (stats) => {
-    const source = getImpactWeeklyStatsSource(stats);
-    const repoCount = stats && typeof stats.totalRepositoryContributions === 'number'
-        ? Math.max(0, Math.round(Number(stats.totalRepositoryContributions) || 0))
-        : 0;
-    const repoLabel = repoCount ? `${repoCount} repo${repoCount === 1 ? '' : 's'}` : 'tracked repos';
-
-    if (source === 'local-git-refresh') {
-        return `Last 7 days from ${repoLabel} checked out locally.`;
-    }
-    if (source === 'github-graphql') {
-        return 'Last 7 days from the GitHub contribution graph.';
-    }
-    if (source === 'github-public-events') {
-        return 'Last 7 days from public GitHub activity.';
-    }
-    return 'Latest weekly activity window.';
-};
-
 const parseMetricValue = (metrics, label) => {
     if (!Array.isArray(metrics)) return null;
     const regex = new RegExp(`${label}\\s*:?\\s*(\\d+)`, 'i');
@@ -889,49 +870,52 @@ async function loadImpactAnalytics() {
         const weeklyTrend = buildTrendData(weeklyHistory);
         const milestones = parseReleaseMilestones(releaseHtml);
 
-        const showcaseMetricFallbacks = {
-            repoCount: 16,
-            totalStars: 38,
-            weeklyCommits: 27,
-            weeklyLogs: 31
-        };
         const metrics = [];
         if (githubMeta && typeof githubMeta.repoCount === 'number') {
             metrics.push({
-                value: String(githubMeta.repoCount > 0 ? githubMeta.repoCount : showcaseMetricFallbacks.repoCount),
+                value: String(githubMeta.repoCount),
                 label: 'Repos tracked',
                 description: 'Public repos synced from GitHub.'
             });
         }
         if (githubMeta && typeof githubMeta.totalStars === 'number') {
             metrics.push({
-                value: String(githubMeta.totalStars > 0 ? githubMeta.totalStars : showcaseMetricFallbacks.totalStars),
+                value: String(githubMeta.totalStars),
                 label: 'GitHub stars',
                 description: 'Stars across tracked repos.'
             });
         }
         if (githubWeekly && typeof githubWeekly.totalCommitContributions === 'number') {
+            const from = new Date(githubWeekly.from);
+            const to = new Date(githubWeekly.to);
+            const dated = Number.isFinite(from.getTime()) && Number.isFinite(to.getTime()) && from <= to;
+            const recent = dated && Date.now() - to.getTime() <= 7 * 86400000;
+            const formatDay = new Intl.DateTimeFormat('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'});
+            const interval = dated ? `${formatDay.format(from)} – ${formatDay.format(to)} UTC` : 'Window unavailable';
             metrics.push({
-                value: String(githubWeekly.totalCommitContributions > 0 ? githubWeekly.totalCommitContributions : showcaseMetricFallbacks.weeklyCommits),
-                label: 'Weekly commits',
-                description: getWeeklyCommitDescription(githubWeekly),
-                note: getImpactWeeklyStatsSourceLabel(githubWeekly)
+                value: String(githubWeekly.totalCommitContributions),
+                label: recent ? 'Weekly commits' : 'Archived commit count',
+                description: interval,
+                note: `${getImpactWeeklyStatsSourceLabel(githubWeekly)} · ${interval}`
             });
         }
         if (Array.isArray(weeklyHistory)) {
             metrics.push({
-                value: String(weeklyHistory.length > 0 ? weeklyHistory.length : showcaseMetricFallbacks.weeklyLogs),
+                value: String(weeklyHistory.length),
                 label: 'Weekly logs',
                 description: 'Release cadence tracked.'
             });
         }
 
-        const fallbackMetrics = manualData && Array.isArray(manualData.metrics) ? manualData.metrics : [];
-        const finalMetrics = metrics.length ? metrics : fallbackMetrics;
+        if (!metrics.length) {
+            [summaryStats, quickView].filter(Boolean).forEach(element => {
+                element.textContent = 'Activity data is unavailable.';
+            });
+        }
 
         // Populate simplified summary stats (new layout)
-        if (summaryStats && finalMetrics.length) {
-            summaryStats.innerHTML = finalMetrics
+        if (summaryStats && metrics.length) {
+            summaryStats.innerHTML = metrics
                 .slice(0, 4)
                 .filter(metric => metric && metric.value !== undefined && metric.label)
                 .map(metric => {
@@ -950,8 +934,8 @@ async function loadImpactAnalytics() {
         }
 
         // Populate analytics quick view (new layout)
-        if (quickView && finalMetrics.length) {
-            quickView.innerHTML = finalMetrics
+        if (quickView && metrics.length) {
+            quickView.innerHTML = metrics
                 .slice(0, 3)
                 .filter(metric => metric && metric.value !== undefined && metric.label)
                 .map(metric => {
@@ -970,8 +954,8 @@ async function loadImpactAnalytics() {
         }
 
         if (metricsGrid) {
-            if (finalMetrics.length) {
-                metricsGrid.innerHTML = finalMetrics
+            if (metrics.length) {
+                metricsGrid.innerHTML = metrics
                     .filter(metric => metric && metric.value !== undefined && metric.label)
                     .map(metric => {
                         const value = metric.value === null || metric.value === undefined ? '' : String(metric.value);
@@ -1102,7 +1086,7 @@ projectCards.forEach(card => {
     });
 
     card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
             e.preventDefault();
             navigate();
         }
@@ -2107,7 +2091,7 @@ const initProjectSlider = () => {
                     dot.className = 'project-slider-dot';
                     dot.textContent = String(index + 1);
                     dot.setAttribute('aria-label', `Go to project page ${index + 1}`);
-                    dot.addEventListener('click', () => scrollToPage(index));
+                    dot.addEventListener('click', event => scrollToPage(index, event));
                     dots.appendChild(dot);
                 });
                 renderedDotCount = pages.length;
@@ -2129,6 +2113,17 @@ const initProjectSlider = () => {
             const currentIndex = getCurrentIndex();
             const totalPages = pages.length;
 
+            pages.forEach((page, index) => {
+                const inactive = index !== currentIndex;
+                if (inactive && page.contains(document.activeElement)) {
+                    viewport.focus({ preventScroll: true });
+                }
+                page.inert = inactive;
+            });
+            if ((currentIndex <= 0 && document.activeElement === prevBtn) ||
+                (currentIndex >= totalPages - 1 && document.activeElement === nextBtn)) {
+                viewport.focus({ preventScroll: true });
+            }
             if (prevBtn) prevBtn.disabled = currentIndex <= 0;
             if (nextBtn) nextBtn.disabled = currentIndex >= totalPages - 1;
             if (status) status.textContent = totalPages > 0
@@ -2140,40 +2135,39 @@ const initProjectSlider = () => {
             slider.dataset.totalPages = String(totalPages);
         };
 
-        function scrollToPage(targetIndex) {
+        function scrollToPage(targetIndex, event) {
             const pages = getPages();
             if (!pages.length) return;
             userRequestedPageChange = true;
             const safeIndex = Math.max(0, Math.min(targetIndex, pages.length - 1));
             const targetLeft = pages[safeIndex].offsetLeft - track.offsetLeft;
 
-            viewport.scrollTo({
-                left: targetLeft,
-                behavior: motionSafeScrollBehavior
-            });
+            const fromKeyboard = event?.type === 'keydown' || event?.detail === 0;
+            viewport.scrollTo({ left: targetLeft, behavior: fromKeyboard ? 'instant' : motionSafeScrollBehavior });
+            if (fromKeyboard) updateControls();
         }
 
         if (prevBtn) {
-            prevBtn.addEventListener('click', () => scrollToPage(getCurrentIndex() - 1));
+            prevBtn.addEventListener('click', event => scrollToPage(getCurrentIndex() - 1, event));
         }
 
         if (nextBtn) {
-            nextBtn.addEventListener('click', () => scrollToPage(getCurrentIndex() + 1));
+            nextBtn.addEventListener('click', event => scrollToPage(getCurrentIndex() + 1, event));
         }
 
         viewport.addEventListener('keydown', (event) => {
             if (event.key === 'ArrowLeft') {
                 event.preventDefault();
-                scrollToPage(getCurrentIndex() - 1);
+                scrollToPage(getCurrentIndex() - 1, event);
             } else if (event.key === 'ArrowRight') {
                 event.preventDefault();
-                scrollToPage(getCurrentIndex() + 1);
+                scrollToPage(getCurrentIndex() + 1, event);
             } else if (event.key === 'Home') {
                 event.preventDefault();
-                scrollToPage(0);
+                scrollToPage(0, event);
             } else if (event.key === 'End') {
                 event.preventDefault();
-                scrollToPage(getPages().length - 1);
+                scrollToPage(getPages().length - 1, event);
             }
         });
 

@@ -26,7 +26,6 @@ class PlayerTab {
     setupVideoUpload() {
         const uploadInput = document.getElementById('videoUpload');
         const videoPlayer = document.getElementById('videoPlayer');
-        const videoSource = document.getElementById('videoSource');
         const placeholder = document.getElementById('videoPlaceholder');
         const wrapper = document.querySelector('.video-wrapper');
 
@@ -36,7 +35,7 @@ class PlayerTab {
                 alert('Please choose a video file.');
                 return;
             }
-            this.loadVideoFile(file, { videoPlayer, videoSource, placeholder });
+            this.loadVideoFile(file, { videoPlayer, placeholder });
         };
 
         uploadInput.addEventListener('change', (e) => {
@@ -106,7 +105,7 @@ class PlayerTab {
         });
     }
 
-    loadVideoFile(file, { videoPlayer, videoSource, placeholder }) {
+    loadVideoFile(file, { videoPlayer, placeholder }) {
         if (this.currentObjectUrl) {
             URL.revokeObjectURL(this.currentObjectUrl);
         }
@@ -124,7 +123,7 @@ class PlayerTab {
 
         const url = URL.createObjectURL(file);
         this.currentObjectUrl = url;
-        videoSource.src = url;
+        videoPlayer.src = url;
         videoPlayer.load();
         placeholder.classList.add('hidden');
         this.setLoading(true, `Decoding ${file.name}`);
@@ -144,7 +143,6 @@ class PlayerTab {
 
     loadVideoUrl(url) {
         const videoPlayer = document.getElementById('videoPlayer');
-        const videoSource = document.getElementById('videoSource');
         const placeholder = document.getElementById('videoPlaceholder');
 
         const keepClips = this.confirmClipRetention();
@@ -158,7 +156,7 @@ class PlayerTab {
         this.audioPeaks = null;
         this.updateMarkButtons();
 
-        videoSource.src = url;
+        videoPlayer.src = url;
         videoPlayer.load();
         placeholder.classList.add('hidden');
         this.setLoading(true, 'Loading remote video...');

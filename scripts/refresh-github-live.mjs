@@ -18,13 +18,18 @@ const paths = {
   lastUpdated: path.join(DATA_DIR, "last-updated.txt"),
 };
 
-function gh(endpoint) {
-  const out = execFileSync("gh", ["api", endpoint], {
+function ghList(endpoint) {
+  const out = execFileSync("gh", ["api", "--paginate", "--slurp", endpoint], {
     cwd: REPO_ROOT,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: 32 * 1024 * 1024,
   });
-  return JSON.parse(out);
+  const pages = JSON.parse(out);
+  if (!Array.isArray(pages) || !pages.length || !pages.every(Array.isArray)) {
+    throw new Error(`Expected GitHub list pages for ${endpoint.split("?")[0]}`);
+  }
+  return pages.flat();
 }
 
 function writeJson(filePath, value) {
@@ -45,14 +50,6 @@ function repoUrl(name) {
 
 function projectUrl(relativePath) {
   return `${SITE_URL}/${relativePath.replace(/^\/+/, "")}`;
-}
-
-function statSize(relativePath) {
-  try {
-    return fs.statSync(path.join(REPO_ROOT, relativePath)).size;
-  } catch {
-    return 0;
-  }
 }
 
 function slimRepo(repo) {
@@ -194,7 +191,7 @@ function normalizeRelease(repoName, release) {
     tag: release.tag_name || release.name || "release",
     name: release.name || release.tag_name || "Release",
     url: release.html_url || `${repoUrl(repoName)}/releases`,
-    published_at: release.published_at || release.created_at || null,
+    published_at: release.published_at,
     prerelease: Boolean(release.prerelease),
     draft: Boolean(release.draft),
     source: "github-release",
@@ -215,43 +212,60 @@ function projectDrops(repoMap) {
   const dropSpecs = [
     {
       repo: "lifepage",
+      publishedAt: "2026-08-12T07:09:49Z",
+      revision: "706986377c0f6c2932ff5fc66713ddca62178133",
       tag: "2026.04-lifepage-sync",
       name: "LifePage launch/readiness updates",
       project: "projects/lifepage.html",
     },
     {
       repo: "DestinnyBasketballPage",
+      publishedAt: "2026-08-30T00:09:59Z",
+      revision: "9abf38b2896d718a1e9695642d40c8833667e3c5",
       tag: "2026.04-site-refresh",
       name: "Destiny Basketball public site refresh",
       project: "projects/destiny-basketball.html",
     },
   ];
 
-  return dropSpecs.map((drop) => {
+  return dropSpecs.flatMap((drop) => {
     const repo = repoMap.get(drop.repo);
-    const asset = drop.asset
-      ? {
-          name: path.basename(drop.asset),
-          download_url: projectUrl(drop.asset),
-          size: statSize(drop.asset),
-          download_count: 0,
-        }
-      : null;
-
-    return {
-      repo: `${OWNER}/${drop.repo}`,
+    if (!repo) return [];
+    const archive = `${repoUrl(drop.repo)}/archive/${drop.revision}`;
+    return [{
+      repo: repo.full_name,
       tag: drop.tag,
       name: drop.name,
       url: projectUrl(drop.project),
-      published_at: repo?.pushed_at || repo?.updated_at || new Date().toISOString(),
+      published_at: drop.publishedAt,
       prerelease: false,
       draft: false,
       source: "atrak-download",
-      zipball_url: `${repoUrl(drop.repo)}/archive/refs/heads/${repo?.default_branch || "main"}.zip`,
-      tarball_url: `${repoUrl(drop.repo)}/archive/refs/heads/${repo?.default_branch || "main"}.tar.gz`,
-      assets: asset ? [asset] : [],
-    };
+      zipball_url: `${archive}.zip`,
+      tarball_url: `${archive}.tar.gz`,
+      assets: [],
+    }];
   });
+}
+
+export function collectPublicReleases(repos, fetchJson = ghList) {
+  const eligible = repos.filter((repo) =>
+    repo?.private === false && (!repo.visibility || repo.visibility === "public") &&
+    repo.full_name === `${OWNER}/${repo.name}` && !repo.fork
+  );
+  const releases = projectDrops(new Map(eligible.map((repo) => [repo.name, repo])));
+
+  for (const repo of eligible) {
+    const items = fetchJson(`repos/${repo.full_name}/releases?per_page=100`);
+    if (!Array.isArray(items)) throw new Error(`Missing release list for ${repo.full_name}`);
+    for (const release of items) {
+      if (!release || release.draft || !release.published_at) continue;
+      if (repo.name === "Basketball_action_recoginition_sever" &&
+          release.tag_name === "hoops-clips-mac-v1.0") continue;
+      releases.push(normalizeRelease(repo.name, release));
+    }
+  }
+  return releases.sort((a, b) => b.published_at.localeCompare(a.published_at) || a.url.localeCompare(b.url));
 }
 
 function weeklyStats(events, now) {
@@ -293,7 +307,8 @@ function weeklyStats(events, now) {
 export function weeklyStatsForWrite(events, now, existingWeeklyStats = readJson(paths.weekly)) {
   const liveWeeklyStats = weeklyStats(events, now);
 
-  if (existingWeeklyStats?.source === "local-git-refresh") {
+  const age = now.getTime() - Date.parse(existingWeeklyStats?.to);
+  if (existingWeeklyStats?.source === "local-git-refresh" && age >= 0 && age <= 24 * 60 * 60 * 1000) {
     return existingWeeklyStats;
   }
 
@@ -309,14 +324,13 @@ export function sortEventsNewestFirst(events) {
 function main() {
   const now = new Date();
   const weekStart = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-  const rawRepos = gh(`users/${OWNER}/repos?per_page=100&sort=updated`);
+  const rawRepos = ghList(`users/${OWNER}/repos?per_page=100&sort=updated`);
   const repos = rawRepos
-    .filter((repo) => !repo.private)
+    .filter((repo) => repo?.private === false && (!repo.visibility || repo.visibility === "public"))
     .map(slimRepo)
     .sort((a, b) => Date.parse(b.pushed_at || b.updated_at || "") - Date.parse(a.pushed_at || a.updated_at || ""));
 
-  const repoMap = new Map(repos.map((repo) => [repo.name, repo]));
-  const rawEvents = gh(`users/${OWNER}/events/public?per_page=100`);
+  const rawEvents = ghList(`users/${OWNER}/events/public?per_page=100`);
   const events = rawEvents.map(slimEvent);
 
   const recentCommitSummaries = new Map();
@@ -324,23 +338,17 @@ function main() {
     const pushedAt = repo.pushed_at ? new Date(repo.pushed_at) : null;
     if (!pushedAt || Number.isNaN(pushedAt.getTime()) || pushedAt < weekStart) continue;
 
-    try {
-      const commits = gh(
-        `repos/${OWNER}/${repo.name}/commits?since=${encodeURIComponent(weekStart.toISOString())}&until=${encodeURIComponent(now.toISOString())}&per_page=100`,
-      );
-      recentCommitSummaries.set(repo.name, {
-        count: Array.isArray(commits) ? commits.length : 0,
-        commits: Array.isArray(commits)
-          ? commits.slice(0, 20).map((commit) => ({
-              sha: commit.sha,
-              message: commit.commit?.message || "",
-              url: commit.html_url || "",
-            }))
-          : [],
-      });
-    } catch {
-      recentCommitSummaries.set(repo.name, { count: 0, commits: [] });
-    }
+    const commits = ghList(
+      `repos/${OWNER}/${repo.name}/commits?since=${encodeURIComponent(weekStart.toISOString())}&until=${encodeURIComponent(now.toISOString())}&per_page=100`,
+    );
+    recentCommitSummaries.set(repo.name, {
+      count: commits.length,
+      commits: commits.slice(0, 20).map((commit) => ({
+        sha: commit.sha,
+        message: commit.commit?.message || "",
+        url: commit.html_url || "",
+      })),
+    });
   }
 
   for (const [repoName, summary] of recentCommitSummaries) {
@@ -376,18 +384,7 @@ function main() {
   }
   sortEventsNewestFirst(events);
 
-  const releases = [];
-  for (const repo of repos.filter((repo) => !repo.fork && !repo.archived)) {
-    try {
-      const repoReleases = gh(`repos/${OWNER}/${repo.name}/releases?per_page=20`);
-      releases.push(...repoReleases.map((release) => normalizeRelease(repo.name, release)));
-    } catch {
-      // Repos without releases or inaccessible release metadata simply skip.
-    }
-  }
-
-  releases.push(...projectDrops(repoMap));
-  releases.sort((a, b) => Date.parse(b.published_at || "") - Date.parse(a.published_at || ""));
+  const releases = collectPublicReleases(repos);
 
   const totalStars = repos.reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0);
   const totalForks = repos.reduce((sum, repo) => sum + Number(repo.forks_count || 0), 0);
@@ -411,5 +408,9 @@ function main() {
 }
 
 if (path.resolve(process.argv[1] || "") === path.resolve(new URL(import.meta.url).pathname)) {
-  main();
+  if (process.argv.includes("--releases-only")) {
+    writeJson(paths.releases, collectPublicReleases(readJson(paths.repos)));
+  } else {
+    main();
+  }
 }

@@ -51,6 +51,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://atrak.dev/purpose.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://atrak.dev/handbook.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -132,6 +137,11 @@
   </url>
   <url>
     <loc>https://atrak.dev/projects/compide.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atrak.dev/blog/building-compide-competitive-programming-ide.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -59,7 +59,13 @@ async function createStaticServer() {
         return;
       }
 
-      const body = await readFile(filePath);
+      // Cloudflare's public test widget works on the loopback host used by this suite.
+      const body = filePath === path.join(repoRoot, 'index.html')
+        ? Buffer.from((await readFile(filePath, 'utf8')).replace(
+          /data-turnstile-sitekey="[^"]+"/g,
+          'data-turnstile-sitekey="1x00000000000000000000AA"'
+        ))
+        : await readFile(filePath);
       res.writeHead(200, {
         'Content-Type': contentTypeFor(filePath),
         'Content-Length': body.length,
@@ -162,7 +168,7 @@ const pageSpecs = [
           commitMetric?.textContent?.trim() === '48' &&
           trends?.dataset.seriesCount === '2' &&
           trends.querySelectorAll('.wl-project-trend').length === 2 &&
-          trends.querySelectorAll('polyline').length === 2
+          Array.from(trends.querySelectorAll('.wl-project-trend')).every(row => row.querySelector('polyline'))
         );
       }, null, { timeout: 5000 });
       await page.click('[data-weekly-trend-range="12"]');
@@ -170,9 +176,7 @@ const pageSpecs = [
         const trends = document.querySelector('#weekly-content .wl-project-trends');
         const selectedRange = trends?.querySelector('[data-weekly-trend-range="12"]');
         const releaseLinks = trends?.querySelectorAll('a.wl-project-trend__release') || [];
-        const pointCounts = Array.from(trends?.querySelectorAll('polyline') || []).map((line) => (
-          (line.getAttribute('points') || '').trim().split(/\s+/).filter(Boolean).length
-        ));
+        const rows = Array.from(trends?.querySelectorAll('.wl-project-trend') || []);
         return (
           trends?.dataset.range === '12' &&
           trends.dataset.rangeStart === '2026-04-19' &&
@@ -182,8 +186,13 @@ const pageSpecs = [
           Number(trends.dataset.releaseMarkerCount || 0) === releaseLinks.length &&
           selectedRange?.getAttribute('aria-pressed') === 'true' &&
           document.activeElement === selectedRange &&
-          pointCounts.length === 2 && pointCounts.every((count) => count === 12) &&
-          Array.from(releaseLinks).every((link) => /\/releases\/tag\//i.test(link.getAttribute('href') || '')) &&
+          rows.length === 2 && rows.every(row => {
+            const chart = row.querySelector('svg[role="img"]');
+            const counts = chart?.getAttribute('aria-label').split(': ').pop().split(', ') || [];
+            return counts.length === 12 && counts.includes('no data') &&
+              chart.querySelectorAll('.wl-project-trend__point').length === counts.filter(value => value !== 'no data').length;
+          }) &&
+          Array.from(releaseLinks).every(link => /^(https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/tag\/|https:\/\/atrak\.dev\/projects\/)/.test(link.getAttribute('href') || '')) &&
           window.localStorage.getItem('atrak-weekly-trend-range') === '12'
         );
       }, null, { timeout: 5000 });

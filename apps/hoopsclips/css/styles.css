@@ -258,11 +258,19 @@ body::before {
 
 .video-wrapper {
     position: relative;
+    display: grid;
     width: 100%;
-    aspect-ratio: 16/9;
     background: #000;
     border-radius: 8px;
     overflow: hidden;
+}
+
+.video-wrapper::before {
+    content: "";
+    grid-area: 1 / 1;
+    width: 100%;
+    align-self: start;
+    aspect-ratio: 16/9;
 }
 
 .video-wrapper.is-dragging {
@@ -271,17 +279,21 @@ body::before {
 }
 
 #videoPlayer {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
+.video-wrapper:has(.video-placeholder:not(.hidden)) #videoPlayer {
+    visibility: hidden;
+}
+
 .video-placeholder {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    position: relative;
+    grid-area: 1 / 1;
+    padding: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;

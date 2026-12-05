@@ -605,8 +605,11 @@
         if (!weeklyStats || typeof weeklyStats !== 'object' || !weeklyStats.to) return;
         const throughDate = new Date(weeklyStats.to);
         if (Number.isNaN(throughDate.getTime())) return;
+        // A rolling window spanning two calendar weeks belongs in Project Analytics.
+        const fromDate = new Date(weeklyStats.from);
+        if (!Number.isFinite(fromDate.getTime()) || weekKey(fromDate) !== weekKey(throughDate)) return;
         const week = ensureWeek(weeks, throughDate);
-        if (!week) return;
+        if (!week || week.weeklyStats?.source === 'weekly-automation') return;
         week.weeklyStats = weeklyStats;
         const commits = Number(weeklyStats.totalCommitContributions);
         if (Number.isFinite(commits)) {
@@ -755,7 +758,8 @@
         const recordedWeeks = new Map(state.weeks.map((recordedWeek) => [recordedWeek.key, recordedWeek]));
         const weeks = Array.from({ length: state.trendRange }, (_, index) => {
             const offset = state.trendRange - index - 1;
-            const date = new Date(week.start.getTime() - (offset * WEEK_MS));
+            const date = new Date(week.start);
+            date.setDate(date.getDate() - offset * 7);
             return recordedWeeks.get(weekKey(date)) || createWeek(date);
         });
         const candidates = new Map();
@@ -779,23 +783,41 @@
         }
 
         const series = Array.from(candidates.values()).map((repo, index) => {
-            const values = weeks.map((recordedWeek) => Number(recordedWeek.repoActivity.get(repo.key)?.commits || 0));
+            const values = weeks.map((recordedWeek) => {
+                const activity = recordedWeek.repoActivity.get(repo.key);
+                if (activity?.commits > 0) return Number(activity.commits);
+                if (recordedWeek.weeklyStats?.source === 'weekly-automation') return 0;
+                return null;
+            });
             if (!values.some((value) => value > 0)) return null;
             const peak = Math.max(1, ...values);
-            const points = values.map((value, pointIndex) => {
+            const points = [];
+            const segments = [];
+            const releasePoints = [];
+            let segment = [];
+            values.forEach((value, pointIndex) => {
                 const x = values.length === 1 ? 88 : 6 + ((164 * pointIndex) / (values.length - 1));
-                const y = 31 - ((23 * value) / peak);
+                const y = value === null ? 31 : 31 - ((23 * value) / peak);
                 const releases = weeks[pointIndex].releases.filter((release) => {
                     const releaseKey = String(release.fullName || '').split('/').pop().toLowerCase();
                     return releaseKey === String(repo.key || '').toLowerCase();
                 });
-                return { x, y, value, releases };
+                if (releases.length) releasePoints.push({x, y, releases});
+                if (value === null) {
+                    segment = [];
+                    return;
+                }
+                if (!segment.length) segments.push(segment);
+                points.push({x, y, value});
+                segment.push(`${x.toFixed(1)},${y.toFixed(1)}`);
             });
             return {
                 ...repo,
                 index,
                 values,
-                current: values[values.length - 1] || 0,
+                current: values[values.length - 1] ?? '—',
+                segments,
+                releasePoints,
                 points
             };
         }).filter(Boolean);
@@ -803,7 +825,7 @@
         return { weeks, series };
     };
 
-    const renderReleaseMarkers = (series) => series.points.map((point) => point.releases.slice(0, 2).map((release, index) => {
+    const renderReleaseMarkers = (series) => series.releasePoints.map((point) => point.releases.slice(0, 2).map((release, index) => {
         const offset = point.releases.length > 1 ? (index === 0 ? -4.8 : 4.8) : 0;
         const x = Math.max(5, Math.min(171, point.x + offset));
         const y = point.y;
@@ -831,7 +853,7 @@
         const range = firstWeek && lastWeek
             ? `${formatChipDate(firstWeek.start)} → ${formatChipDate(lastWeek.start)}`
             : 'Recorded weeks';
-        const markerCount = trend.series.reduce((total, series) => total + series.points.reduce((pointTotal, point) => pointTotal + Math.min(2, point.releases.length), 0), 0);
+        const markerCount = trend.series.reduce((total, series) => total + series.releasePoints.reduce((pointTotal, point) => pointTotal + Math.min(2, point.releases.length), 0), 0);
         return `
             <section class="wl-project-trends" data-series-count="${trend.series.length}" data-range="${state.trendRange}" data-range-start="${escapeHtml(firstWeek?.key || '')}" data-range-end="${escapeHtml(lastWeek?.key || '')}" data-point-count="${trend.weeks.length}" data-release-marker-count="${markerCount}" aria-labelledby="weekly-project-trends-title">
                 <div class="wl-project-trends__heading">
@@ -850,9 +872,9 @@
                             <a href="${escapeHtml(safeUrl(series.url))}" aria-label="Open ${escapeHtml(series.name)} activity" target="_blank" rel="noopener noreferrer">
                                 ${icons.link}<strong>${escapeHtml(series.name)}</strong>
                             </a>
-                            <svg viewBox="0 0 176 38" role="img" aria-label="${escapeHtml(series.name)} commit trend: ${series.values.join(', ')}">
+                            <svg viewBox="0 0 176 38" role="img" aria-label="${escapeHtml(series.name)} commit trend: ${series.values.map(value => value ?? 'no data').join(', ')}">
                                 <path class="wl-project-trend__baseline" d="M6 31H170" />
-                                <polyline points="${series.points.map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' ')}" />
+                                ${series.segments.map(segment => `<polyline points="${segment.join(' ')}" />`).join('')}
                                 ${series.points.map((point) => `<circle class="wl-project-trend__point" cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="2.4"><title>${point.value} commits</title></circle>`).join('')}
                                 ${renderReleaseMarkers(series)}
                             </svg>
@@ -860,6 +882,7 @@
                         </div>
                     `).join('')}
                 </div>
+                ${trend.series.some(series => series.values.includes(null)) ? '<p class="wl-project-trends__legend">Gaps indicate weeks without recorded repository counts.</p>' : ''}
                 ${markerCount ? `<p class="wl-project-trends__legend">${icons.releases}<span>Diamond markers open release notes</span></p>` : ''}
             </section>
         `;
@@ -1012,16 +1035,18 @@
     const updateWeekStrip = () => {
         const elements = refs();
         if (!elements.strip) return;
+        const hadFocus = elements.strip.contains(document.activeElement);
         elements.strip.innerHTML = state.weeks.slice().reverse().map((week) => {
             const index = state.weeks.indexOf(week);
             const selected = index === state.index;
             return `
-                <button class="weekly-week-chip" type="button" role="option" data-week-index="${index}" aria-selected="${selected}"${selected ? ' aria-current="true"' : ''}>
+                <button class="weekly-week-chip" type="button" role="option" data-week-index="${index}" tabindex="${selected ? 0 : -1}" aria-selected="${selected}"${selected ? ' aria-current="true"' : ''}>
                     <span>${escapeHtml(formatChipDate(week.start))}</span>
                     <small>${escapeHtml(week.start.getFullYear())}</small>
                 </button>
             `;
         }).join('');
+        if (hadFocus) elements.strip.querySelector('[aria-current="true"]')?.focus({ preventScroll: true });
         requestAnimationFrame(() => {
             const selected = elements.strip.querySelector('[aria-current="true"]');
             if (selected) {
@@ -1196,6 +1221,7 @@
         elements.strip.addEventListener('keydown', (event) => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault();
+            event.stopPropagation();
             if (event.key === 'ArrowLeft') goToIndex(state.index + 1, 'older');
             if (event.key === 'ArrowRight') goToIndex(state.index - 1, 'newer');
             if (event.key === 'Home') goToIndex(state.weeks.length - 1, 'older');

@@ -12,6 +12,7 @@ const dayMs = 24 * 60 * 60 * 1000;
 function parseArgs(values) {
     const options = {
         dryRun: false,
+        checkCoverage: false,
         githubApi: false,
         historyPath: path.join(dataDir, 'weekly-history.json'),
         compatibilityPath: path.join(dataDir, 'weekly-log.json'),
@@ -22,6 +23,7 @@ function parseArgs(values) {
     for (let index = 0; index < values.length; index += 1) {
         const value = values[index];
         if (value === '--dry-run') options.dryRun = true;
+        else if (value === '--check-coverage') options.checkCoverage = true;
         else if (value === '--github-api') options.githubApi = true;
         else if (value === '--history') options.historyPath = path.resolve(values[index += 1] || '');
         else if (value === '--now') options.now = new Date(values[index += 1] || '');
@@ -338,9 +340,23 @@ function upsertEntry(history, entry) {
             ? existing
             : entry;
     } else {
-        entries.push(entry);
+        const laterIndex = entries.findIndex(candidate => candidate?.weekStart > entry.weekStart);
+        entries.splice(laterIndex < 0 ? entries.length : laterIndex, 0, entry);
     }
     return entries;
+}
+
+function checkCoverage(history, lastCompleteWeek) {
+    const keys = history.filter(entry => entry.source === 'github-weekly-automation')
+        .map(entry => entry.weekStart).sort();
+    if (!keys.length) throw new Error('The automated weekly archive is empty.');
+    const known = new Set(keys);
+    const missing = [];
+    for (let date = parseDateKey(keys[0]); date <= lastCompleteWeek; date.setUTCDate(date.getUTCDate() + 7)) {
+        if (!known.has(dateKey(date))) missing.push(dateKey(date));
+    }
+    if (missing.length) throw new Error(`Missing weekly editions: ${missing.join(', ')}. Restore the dated editions using verified public history.`);
+    process.stdout.write(`Weekly archive covers ${keys[0]} through ${dateKey(lastCompleteWeek)}.\n`);
 }
 
 function main() {
@@ -349,6 +365,11 @@ function main() {
     const weekStart = options.weekStart
         ? parseDateKey(options.weekStart)
         : new Date(currentWeek.getTime() - (7 * dayMs));
+    if (options.checkCoverage) {
+        const lastCompleteWeek = new Date(currentWeek.getTime() - 7 * dayMs);
+        checkCoverage(JSON.parse(fs.readFileSync(options.historyPath, 'utf8')), lastCompleteWeek);
+        return;
+    }
     const entry = buildEntry({
         events: readJson(path.join(dataDir, 'github-events.json'), []),
         releases: readJson(path.join(dataDir, 'github-releases.json'), []),
