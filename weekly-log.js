@@ -257,6 +257,7 @@
                 repo: formatRepoName(fullName),
                 name: plainText(release.name || release.tag || 'Release'),
                 tag: plainText(release.tag || ''),
+                source: release.source || '',
                 url: safeUrl(release.url || `https://github.com/${fullName}/releases`),
                 publishedAt
             };
@@ -913,7 +914,7 @@
         const rows = buildStoryRows(week, topRepos);
         const headline = buildHeadline(week, topRepos);
         const latestReleases = week.releases.length ? week.releases.slice(0, 2) : state.releases.slice(0, 2);
-        const releaseHeading = week.releases.length ? 'Released this week' : 'Latest releases';
+        const releaseHeading = week.releases.length ? 'Releases and drops this week' : 'Latest releases and drops';
         const commitValue = week.hasCommitCount ? week.commits.toLocaleString('en-US') : '—';
         const repoCount = activeRepoCount(week);
         const archive = week.archive;
@@ -933,8 +934,8 @@
             ? topRepos.slice(0, 3).map((repo) => linkRow(repo.url, repo.name, activityMeta(repo))).join('')
             : linkRow(projectLinkForArchive(archive), archive ? archive.projectTitle : 'Atrak projects', archive ? 'Archived project log' : 'Browse the project hub');
         const releaseRows = latestReleases.length
-            ? latestReleases.map((release) => linkRow(release.url, release.name || release.tag, `${release.repo} • ${formatFullDate(release.publishedAt)}`)).join('')
-            : linkRow('releases.html', 'Release archive', 'No release was published in this snapshot');
+            ? latestReleases.map((release) => linkRow(release.url, release.name || release.tag, `${release.source === 'atrak-download' ? 'Project drop · ' : ''}${release.repo} • ${formatFullDate(release.publishedAt)}`)).join('')
+            : linkRow('releases.html', 'Release archive', 'No releases or project drops in this snapshot');
         const projectTrends = renderProjectTrends(week);
 
         return `

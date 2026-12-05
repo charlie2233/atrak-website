@@ -1060,7 +1060,7 @@ function formatLongDate(isoString) {
     try {
         const date = new Date(isoString);
         if (Number.isNaN(date.getTime())) return '';
-        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
     } catch (_) {
         return '';
     }
@@ -1068,15 +1068,15 @@ function formatLongDate(isoString) {
 
 function getReleaseSourceLabel(source) {
     const normalized = String(source || '').trim().toLowerCase();
-    if (normalized === 'atrak-download') return 'Atrak download';
+    if (normalized === 'atrak-download') return 'Project drop';
     if (normalized === 'github-release') return 'GitHub release';
     return 'Release';
 }
 
 function getMonthKey(date) {
     if (!(date instanceof Date) || Number.isNaN(date.getTime())) return '';
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const y = date.getUTCFullYear();
+    const m = String(date.getUTCMonth() + 1).padStart(2, '0');
     return `${y}-${m}`;
 }
 
@@ -1100,7 +1100,7 @@ async function renderReleasesFeed() {
 
     if (!listEl || !controlsEl) return;
 
-    listEl.innerHTML = '<div class="releases-live-empty">Loading releases…</div>';
+    listEl.innerHTML = '<div class="releases-live-empty">Loading releases and project drops…</div>';
 
     const [rawReleases, meta] = await Promise.all([
         loadCachedReleases(),
@@ -1109,22 +1109,6 @@ async function renderReleasesFeed() {
     const cacheUpdatedAt = meta && typeof meta.updatedAt === 'string' ? new Date(meta.updatedAt) : null;
 
     const releases = Array.isArray(rawReleases) ? rawReleases : [];
-    if (!releases.length) {
-        listEl.innerHTML = '<div class="releases-live-empty">No cached releases yet.</div>';
-        if (metaEl) {
-            metaEl.textContent = getGitHubCacheSource(meta) === 'local-git-refresh'
-                ? 'Local repo snapshot does not include GitHub release metadata.'
-                : 'Set up GitHub Actions caching to populate this feed.';
-        }
-        renderContentFreshnessStrip('releases-freshness-strip', {
-            kind: 'Release notes',
-            updatedAt: cacheUpdatedAt,
-            thresholds: { freshDays: 3, agingDays: 10 },
-            note: 'Waiting for cached GitHub releases'
-        });
-        return;
-    }
-
     const normalized = releases
         .filter(r => r && typeof r === 'object')
         .filter(r => !r.draft)
@@ -1171,6 +1155,21 @@ async function renderReleasesFeed() {
             const db = b.publishedAt ? b.publishedAt.getTime() : 0;
             return db - da;
         });
+
+    if (!normalized.length) {
+        const loaded = Array.isArray(rawReleases);
+        const message = loaded ? 'No published releases or project drops yet.' : 'The release feed is unavailable.';
+        listEl.textContent = message;
+        controlsEl.replaceChildren();
+        if (metaEl) metaEl.textContent = message;
+        renderContentFreshnessStrip('releases-freshness-strip', {
+            kind: 'Release feed',
+            updatedAt: loaded ? cacheUpdatedAt : null,
+            thresholds: { freshDays: 3, agingDays: 10 },
+            note: loaded ? '0 GitHub releases · 0 project drops' : 'Feed unavailable'
+        });
+        return;
+    }
 
     const months = Array.from(new Set(normalized.map(r => r.monthKey).filter(Boolean)));
     const repos = Array.from(new Set(normalized.map(r => r.repoShort).filter(Boolean))).sort((a, b) => a.localeCompare(b));
@@ -1228,13 +1227,13 @@ async function renderReleasesFeed() {
         const shown = filtered.slice(0, maxItems);
 
         if (!shown.length) {
-            listEl.innerHTML = '<div class="releases-live-empty">No releases match those filters.</div>';
+            listEl.innerHTML = '<div class="releases-live-empty">No releases or project drops match those filters.</div>';
             return;
         }
 
         const cards = shown.map(rel => {
             const dateLabel = rel.publishedAt ? formatLongDate(rel.publishedAt.toISOString()) : '';
-            const title = rel.name || rel.tag || 'Release';
+            const title = rel.name || rel.tag || getReleaseSourceLabel(rel.source);
             const badges = [
                 `<span class="releases-live-badge source">${escapeHtml(getReleaseSourceLabel(rel.source))}</span>`,
                 rel.prerelease ? `<span class="releases-live-badge prerelease">Prerelease</span>` : ''
@@ -1257,7 +1256,7 @@ async function renderReleasesFeed() {
                 : `
                     <div class="releases-live-assets">
                         <div class="releases-live-assets-title">Downloads</div>
-                        <div class="releases-live-empty">No release assets uploaded — source only.</div>
+                        <div class="releases-live-empty">${rel.source === 'atrak-download' ? 'Source archives are available above.' : 'No additional release assets.'}</div>
                     </div>
                 `;
 
@@ -1291,25 +1290,25 @@ async function renderReleasesFeed() {
         }).join('');
 
         const truncated = filtered.length > maxItems
-            ? `<div class="releases-live-empty">Showing ${escapeHtml(maxItems)} of ${escapeHtml(filtered.length)} releases. Narrow filters to see more.</div>`
+            ? `<div class="releases-live-empty">Showing ${escapeHtml(maxItems)} of ${escapeHtml(filtered.length)} items. Narrow filters to see more.</div>`
             : '';
 
         listEl.innerHTML = cards + truncated;
     };
 
     if (metaEl) {
-        metaEl.textContent = meta && meta.updatedAt ? `${getGitHubCacheSourceText(meta)} • Updated ${formatUTCDateTime(meta.updatedAt)}` : 'GitHub release cache';
+        metaEl.textContent = meta && meta.updatedAt ? `${getGitHubCacheSourceText(meta)} • Updated ${formatUTCDateTime(meta.updatedAt)}` : 'Release and project drop feed';
     }
 
+    const dropCount = normalized.filter(item => item.source === 'atrak-download').length;
+    const releaseCount = normalized.length - dropCount;
     renderContentFreshnessStrip('releases-freshness-strip', {
         kind: 'Release feed',
         updatedAt: cacheUpdatedAt,
         latestPublishedAt: normalized[0] && normalized[0].publishedAt ? normalized[0].publishedAt : null,
-        latestLabel: 'Latest release',
-        totalCount: normalized.length,
-        countLabel: 'cached releases',
+        latestLabel: normalized[0]?.source === 'atrak-download' ? 'Latest project drop' : 'Latest release',
         thresholds: { freshDays: 3, agingDays: 10 },
-        note: meta ? getGitHubCacheSourceText(meta) : 'GitHub cache-backed'
+        note: `${releaseCount} GitHub release${releaseCount === 1 ? '' : 's'} · ${dropCount} project drop${dropCount === 1 ? '' : 's'}`
     });
 
     renderControls();
