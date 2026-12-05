@@ -1,5 +1,40 @@
 [
   {
+    "type": "PushEvent",
+    "created_at": "2026-12-04T23:29:30Z",
+    "repo": {
+      "name": "charlie2233/charlie2233"
+    },
+    "payload": {
+      "ref": "refs/heads/main",
+      "before": "",
+      "head": "d67a6dcd4a425af8e7831f665278c1ea20d939d4",
+      "distinct_size": 4,
+      "commits": [
+        {
+          "sha": "d67a6dcd4a425af8e7831f665278c1ea20d939d4",
+          "message": "Include USACO Gold and USAAIO in the public introduction",
+          "url": "https://github.com/charlie2233/charlie2233/commit/d67a6dcd4a425af8e7831f665278c1ea20d939d4"
+        },
+        {
+          "sha": "489c8dff4f1c8ac9dfd71f44a82406f2c3fe1fd1",
+          "message": "Describe programming contests in general terms",
+          "url": "https://github.com/charlie2233/charlie2233/commit/489c8dff4f1c8ac9dfd71f44a82406f2c3fe1fd1"
+        },
+        {
+          "sha": "0b501c8f90f021f54968eece5f8920692e829286",
+          "message": "Link directly to the basketball clip editor",
+          "url": "https://github.com/charlie2233/charlie2233/commit/0b501c8f90f021f54968eece5f8920692e829286"
+        },
+        {
+          "sha": "5e1d5675626165fa5f00fbb1709f1de31d433415",
+          "message": "Introduce Charlie and selected Atrak projects on GitHub",
+          "url": "https://github.com/charlie2233/charlie2233/commit/5e1d5675626165fa5f00fbb1709f1de31d433415"
+        }
+      ]
+    }
+  },
+  {
     "id": "29057252078",
     "type": "CreateEvent",
     "actor": {
@@ -75,8 +110,13 @@
       "ref": "refs/heads/main",
       "head": "dc7a42571963f50337012bbe1229852268c541bf",
       "before": "d6ddc911a230dbc82caacd216f4641659e5af673",
-      "distinct_size": 16,
+      "distinct_size": 15,
       "commits": [
+        {
+          "sha": "ca6cd13467260128afa9a9b3461527f03a1b1cf0",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/ca6cd13467260128afa9a9b3461527f03a1b1cf0"
+        },
         {
           "sha": "e485d184574c50ffbf5c72f8f7f2f629a6002cab",
           "message": "chore: update GitHub data [skip ci]",
@@ -146,16 +186,6 @@
           "sha": "76c030e5b99402633dae35471e446e7d13283395",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/76c030e5b99402633dae35471e446e7d13283395"
-        },
-        {
-          "sha": "e22a4c95226320e15e2aec2d9e20fc71376b058a",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/e22a4c95226320e15e2aec2d9e20fc71376b058a"
-        },
-        {
-          "sha": "c24217d99f36a9bab6eda17466aa172c7c737490",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/c24217d99f36a9bab6eda17466aa172c7c737490"
         }
       ]
     },
@@ -359,32 +389,5 @@
     },
     "public": true,
     "created_at": "2026-11-10T16:03:36Z"
-  },
-  {
-    "id": "26120507036",
-    "type": "CreateEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "ref": "automation/update-weekly-logs-20261103",
-      "ref_type": "branch",
-      "full_ref": "refs/heads/automation/update-weekly-logs-20261103",
-      "master_branch": "main",
-      "description": null,
-      "pusher_type": "user"
-    },
-    "public": true,
-    "created_at": "2026-11-03T21:04:58Z"
   }
 ]
