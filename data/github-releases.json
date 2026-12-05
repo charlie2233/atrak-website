@@ -19,25 +19,6 @@
     ]
   },
   {
-    "repo": "charlie2233/Basketball_action_recoginition_sever",
-    "name": "Hoops Clips Mac Installer v1.0",
-    "tag": "hoops-clips-mac-v1.0",
-    "url": "https://github.com/charlie2233/Basketball_action_recoginition_sever/releases/tag/hoops-clips-mac-v1.0",
-    "published_at": "2026-06-11T22:24:21Z",
-    "draft": false,
-    "prerelease": false,
-    "zipball_url": "https://api.github.com/repos/charlie2233/Basketball_action_recoginition_sever/zipball/hoops-clips-mac-v1.0",
-    "tarball_url": "https://api.github.com/repos/charlie2233/Basketball_action_recoginition_sever/tarball/hoops-clips-mac-v1.0",
-    "assets": [
-      {
-        "name": "hoops-clips-mac-installer-v1.0.zip",
-        "download_url": "https://github.com/charlie2233/Basketball_action_recoginition_sever/releases/download/hoops-clips-mac-v1.0/hoops-clips-mac-installer-v1.0.zip",
-        "size": 460044,
-        "download_count": 7
-      }
-    ]
-  },
-  {
     "repo": "charlie2233/formative-ai-exporter",
     "name": "Practice Snapshot for Formative v0.1.0",
     "tag": "v0.1.0",
