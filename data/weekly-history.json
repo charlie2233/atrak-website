@@ -3157,5 +3157,135 @@
         "at": "2026-11-24T23:07:15Z"
       }
     ]
+  },
+  {
+    "weekStart": "2026-11-29",
+    "weekEnd": "2026-12-05",
+    "generatedAt": "2026-12-06T09:17:55.815Z",
+    "source": "github-weekly-automation",
+    "dateRange": "Nov 29 – Dec 5",
+    "title": "Atrak Website and Charlie2233 moved the week forward.",
+    "highlights": [
+      "Atrak Website led public activity with 24 commits across 1 push.",
+      "2 public repositories were active across 8 GitHub events.",
+      "No formal GitHub release was published during this edition."
+    ],
+    "shipped": [
+      "Distinguish project drops from GitHub releases in public feeds",
+      "Repair Atrak downloads, accessible navigation, and activity reporting",
+      "Withdraw the obsolete HoopClips Mac installer",
+      "Feature Inside HoopClips on the Atrak homepage (#21)"
+    ],
+    "engineering": [
+      "2 pushes and 4 pull request updates were condensed into this edition.",
+      "Active stacks included HTML.",
+      "The snapshot is stored permanently so the edition remains available after GitHub events expire."
+    ],
+    "fixes": [
+      "Repair Atrak downloads, accessible navigation, and activity reporting"
+    ],
+    "metrics": [
+      "Commits: 28",
+      "Active repos: 2",
+      "Pull requests: 4",
+      "Issues: 0",
+      "Releases: 0"
+    ],
+    "next": [
+      "Continue the Atrak Website build and publish the next visible milestone.",
+      "Review the next automated edition after Sunday refresh."
+    ],
+    "stats": {
+      "commits": 28,
+      "activeRepositories": 2,
+      "pullRequests": 4,
+      "issues": 0,
+      "pushes": 2,
+      "releases": 0,
+      "events": 8
+    },
+    "repositories": [
+      {
+        "name": "Atrak Website",
+        "fullName": "charlie2233/atrak-website",
+        "url": "https://github.com/charlie2233/atrak-website",
+        "language": "HTML",
+        "commits": 24,
+        "pushes": 1,
+        "events": 7,
+        "pullRequests": 4,
+        "issues": 0,
+        "lastAt": "2026-12-05T01:39:36.000Z"
+      },
+      {
+        "name": "Charlie2233",
+        "fullName": "charlie2233/charlie2233",
+        "url": "https://github.com/charlie2233/charlie2233",
+        "language": "",
+        "commits": 4,
+        "pushes": 1,
+        "events": 1,
+        "pullRequests": 0,
+        "issues": 0,
+        "lastAt": "2026-12-04T23:29:30.000Z"
+      }
+    ],
+    "releases": [],
+    "commitMessages": [
+      {
+        "repo": "charlie2233/atrak-website",
+        "text": "Distinguish project drops from GitHub releases in public feeds",
+        "url": "https://github.com/charlie2233/atrak-website/commit/fa3ac62befe3d58ba7ffe07676370a94b44d627a",
+        "at": "2026-12-05T23:12:26Z"
+      },
+      {
+        "repo": "charlie2233/atrak-website",
+        "text": "Repair Atrak downloads, accessible navigation, and activity reporting",
+        "url": "https://github.com/charlie2233/atrak-website/commit/56c36263cf9ab5b2f7521d3d3a3b95068953d79e",
+        "at": "2026-12-05T23:10:35Z"
+      },
+      {
+        "repo": "charlie2233/atrak-website",
+        "text": "Withdraw the obsolete HoopClips Mac installer",
+        "url": "https://github.com/charlie2233/atrak-website/commit/add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7",
+        "at": "2026-12-05T23:04:05Z"
+      },
+      {
+        "repo": "charlie2233/atrak-website",
+        "text": "Feature Inside HoopClips on the Atrak homepage (#21)",
+        "url": "https://github.com/charlie2233/atrak-website/commit/bbd6560d6f79410f978d2d8de95391126736497b",
+        "at": "2026-12-05T01:39:35Z"
+      },
+      {
+        "repo": "charlie2233/charlie2233",
+        "text": "Include USACO Gold and USAAIO in the public introduction",
+        "url": "https://github.com/charlie2233/charlie2233/commit/d67a6dcd4a425af8e7831f665278c1ea20d939d4",
+        "at": "2026-12-04T23:29:24Z"
+      },
+      {
+        "repo": "charlie2233/charlie2233",
+        "text": "Describe programming contests in general terms",
+        "url": "https://github.com/charlie2233/charlie2233/commit/489c8dff4f1c8ac9dfd71f44a82406f2c3fe1fd1",
+        "at": "2026-12-04T22:12:06Z"
+      },
+      {
+        "repo": "charlie2233/charlie2233",
+        "text": "Link directly to the basketball clip editor",
+        "url": "https://github.com/charlie2233/charlie2233/commit/0b501c8f90f021f54968eece5f8920692e829286",
+        "at": "2026-12-04T22:11:27Z"
+      },
+      {
+        "repo": "charlie2233/charlie2233",
+        "text": "Introduce Charlie and selected Atrak projects on GitHub",
+        "url": "https://github.com/charlie2233/charlie2233/commit/5e1d5675626165fa5f00fbb1709f1de31d433415",
+        "at": "2026-12-04T22:11:00Z"
+      },
+      {
+        "repo": "charlie2233/atrak-website",
+        "text": "refresh weekly log and GitHub data [skip ci]",
+        "url": "https://github.com/charlie2233/atrak-website/commit/dc7a42571963f50337012bbe1229852268c541bf",
+        "at": "2026-12-01T18:30:45Z"
+      }
+    ]
   }
 ]
