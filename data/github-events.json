@@ -202,8 +202,13 @@
       "ref": "refs/heads/main",
       "head": "dc7a42571963f50337012bbe1229852268c541bf",
       "before": "d6ddc911a230dbc82caacd216f4641659e5af673",
-      "distinct_size": 23,
+      "distinct_size": 24,
       "commits": [
+        {
+          "sha": "3e7c2bf8444ae098e6b115a8bb3a613566a468f8",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/3e7c2bf8444ae098e6b115a8bb3a613566a468f8"
+        },
         {
           "sha": "fa3ac62befe3d58ba7ffe07676370a94b44d627a",
           "message": "Distinguish project drops from GitHub releases in public feeds",
@@ -298,11 +303,6 @@
           "sha": "ae44b86a663e53572bc91a6c4cd3e1c5c970329a",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/ae44b86a663e53572bc91a6c4cd3e1c5c970329a"
-        },
-        {
-          "sha": "d5da1e377667ec1f00711bbb891d12ab8cc20d9f",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/d5da1e377667ec1f00711bbb891d12ab8cc20d9f"
         }
       ]
     },
