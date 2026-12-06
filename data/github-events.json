@@ -205,6 +205,16 @@
       "distinct_size": 24,
       "commits": [
         {
+          "sha": "4e2c860a30c25bc72cc3eb6eb58c9bee8bf49e0c",
+          "message": "chore: renew weekly log [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/4e2c860a30c25bc72cc3eb6eb58c9bee8bf49e0c"
+        },
+        {
+          "sha": "ab186951bbf58a0c662ebc389165fa9c5a58657d",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/ab186951bbf58a0c662ebc389165fa9c5a58657d"
+        },
+        {
           "sha": "3e7c2bf8444ae098e6b115a8bb3a613566a468f8",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/3e7c2bf8444ae098e6b115a8bb3a613566a468f8"
@@ -293,16 +303,6 @@
           "sha": "d6ddc911a230dbc82caacd216f4641659e5af673",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/d6ddc911a230dbc82caacd216f4641659e5af673"
-        },
-        {
-          "sha": "38f36c94e948a0b214dc47c10e2578f40d20a38a",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/38f36c94e948a0b214dc47c10e2578f40d20a38a"
-        },
-        {
-          "sha": "ae44b86a663e53572bc91a6c4cd3e1c5c970329a",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/ae44b86a663e53572bc91a6c4cd3e1c5c970329a"
         }
       ]
     },
