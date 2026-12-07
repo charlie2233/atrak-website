@@ -35,6 +35,188 @@
     }
   },
   {
+    "id": "29346425598",
+    "type": "PushEvent",
+    "actor": {
+      "id": 117957000,
+      "login": "charlie2233",
+      "display_login": "charlie2233",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/charlie2233",
+      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
+    },
+    "repo": {
+      "id": 1140388078,
+      "name": "charlie2233/atrak-website",
+      "url": "https://api.github.com/repos/charlie2233/atrak-website"
+    },
+    "payload": {
+      "repository_id": 1140388078,
+      "push_id": 53237351233,
+      "ref": "refs/heads/codex/hoopclips-mac-support",
+      "head": "c0d19304d390630549a87bf76ceee2391ad0103b",
+      "before": "24e05eecb708a1464f1da453c2f8fb19de4dab8d",
+      "distinct_size": 24,
+      "commits": [
+        {
+          "sha": "8cd620912281b6e4478b698be4049d64772421d0",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/8cd620912281b6e4478b698be4049d64772421d0"
+        },
+        {
+          "sha": "4e2c860a30c25bc72cc3eb6eb58c9bee8bf49e0c",
+          "message": "chore: renew weekly log [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/4e2c860a30c25bc72cc3eb6eb58c9bee8bf49e0c"
+        },
+        {
+          "sha": "ab186951bbf58a0c662ebc389165fa9c5a58657d",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/ab186951bbf58a0c662ebc389165fa9c5a58657d"
+        },
+        {
+          "sha": "3e7c2bf8444ae098e6b115a8bb3a613566a468f8",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/3e7c2bf8444ae098e6b115a8bb3a613566a468f8"
+        },
+        {
+          "sha": "fa3ac62befe3d58ba7ffe07676370a94b44d627a",
+          "message": "Distinguish project drops from GitHub releases in public feeds",
+          "url": "https://github.com/charlie2233/atrak-website/commit/fa3ac62befe3d58ba7ffe07676370a94b44d627a"
+        },
+        {
+          "sha": "a784382e1758bb08f18e8d0186fe3e3e073a33c7",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/a784382e1758bb08f18e8d0186fe3e3e073a33c7"
+        },
+        {
+          "sha": "56c36263cf9ab5b2f7521d3d3a3b95068953d79e",
+          "message": "Repair Atrak downloads, accessible navigation, and activity reporting",
+          "url": "https://github.com/charlie2233/atrak-website/commit/56c36263cf9ab5b2f7521d3d3a3b95068953d79e"
+        },
+        {
+          "sha": "282a900c3ae691780ebf1e030192d59ca8a4e1f4",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/282a900c3ae691780ebf1e030192d59ca8a4e1f4"
+        },
+        {
+          "sha": "add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7",
+          "message": "Withdraw the obsolete HoopClips Mac installer",
+          "url": "https://github.com/charlie2233/atrak-website/commit/add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7"
+        },
+        {
+          "sha": "7a3cda47ee2405f23cedbadeb54f16880e5cb53b",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/7a3cda47ee2405f23cedbadeb54f16880e5cb53b"
+        },
+        {
+          "sha": "9dd4f9187118a0453431dd8e1725db9100cfb0c0",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/9dd4f9187118a0453431dd8e1725db9100cfb0c0"
+        },
+        {
+          "sha": "bbd6560d6f79410f978d2d8de95391126736497b",
+          "message": "Feature Inside HoopClips on the Atrak homepage (#21)\n\n* Include USAAIO participation in Charlie Han\u2019s team bio\n\n* Feature Inside HoopClips and link its website and browser editor",
+          "url": "https://github.com/charlie2233/atrak-website/commit/bbd6560d6f79410f978d2d8de95391126736497b"
+        },
+        {
+          "sha": "a3a173781bac41870d1edea990f9aa697c173c3a",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/a3a173781bac41870d1edea990f9aa697c173c3a"
+        },
+        {
+          "sha": "ca6cd13467260128afa9a9b3461527f03a1b1cf0",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/ca6cd13467260128afa9a9b3461527f03a1b1cf0"
+        },
+        {
+          "sha": "e485d184574c50ffbf5c72f8f7f2f629a6002cab",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/e485d184574c50ffbf5c72f8f7f2f629a6002cab"
+        },
+        {
+          "sha": "c3b242c8ce9f9dcae65b021e535af70bee3d7a2a",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/c3b242c8ce9f9dcae65b021e535af70bee3d7a2a"
+        },
+        {
+          "sha": "b31303261e0e394fe0e757745b8f68acac6c9e2d",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/b31303261e0e394fe0e757745b8f68acac6c9e2d"
+        },
+        {
+          "sha": "59b94a5fed411965f0e959329c0b330078505d13",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/59b94a5fed411965f0e959329c0b330078505d13"
+        },
+        {
+          "sha": "c33377b720aecd8a479bfa5ced2520d21a902b4b",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/c33377b720aecd8a479bfa5ced2520d21a902b4b"
+        },
+        {
+          "sha": "dc7a42571963f50337012bbe1229852268c541bf",
+          "message": "chore: refresh weekly log and GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/dc7a42571963f50337012bbe1229852268c541bf"
+        }
+      ]
+    },
+    "public": true,
+    "created_at": "2026-12-05T03:07:08Z"
+  },
+  {
+    "id": "29339731489",
+    "type": "PushEvent",
+    "actor": {
+      "id": 117957000,
+      "login": "charlie2233",
+      "display_login": "charlie2233",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/charlie2233",
+      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
+    },
+    "repo": {
+      "id": 1140388078,
+      "name": "charlie2233/atrak-website",
+      "url": "https://api.github.com/repos/charlie2233/atrak-website"
+    },
+    "payload": {
+      "repository_id": 1140388078,
+      "push_id": 53230671050,
+      "ref": "refs/heads/main",
+      "head": "bbd6560d6f79410f978d2d8de95391126736497b",
+      "before": "a3a173781bac41870d1edea990f9aa697c173c3a"
+    },
+    "public": true,
+    "created_at": "2026-12-05T01:39:37Z"
+  },
+  {
+    "id": "29338338400",
+    "type": "CreateEvent",
+    "actor": {
+      "id": 117957000,
+      "login": "charlie2233",
+      "display_login": "charlie2233",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/charlie2233",
+      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
+    },
+    "repo": {
+      "id": 1140388078,
+      "name": "charlie2233/atrak-website",
+      "url": "https://api.github.com/repos/charlie2233/atrak-website"
+    },
+    "payload": {
+      "ref": "publish/inside-hoopclips",
+      "ref_type": "branch",
+      "full_ref": "refs/heads/publish/inside-hoopclips",
+      "master_branch": "main",
+      "description": null,
+      "pusher_type": "user"
+    },
+    "public": true,
+    "created_at": "2026-12-05T01:38:38Z"
+  },
+  {
     "id": "22338525678",
     "type": "PullRequestEvent",
     "actor": {
@@ -201,110 +383,7 @@
       "push_id": 52691993544,
       "ref": "refs/heads/main",
       "head": "dc7a42571963f50337012bbe1229852268c541bf",
-      "before": "d6ddc911a230dbc82caacd216f4641659e5af673",
-      "distinct_size": 24,
-      "commits": [
-        {
-          "sha": "4e2c860a30c25bc72cc3eb6eb58c9bee8bf49e0c",
-          "message": "chore: renew weekly log [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/4e2c860a30c25bc72cc3eb6eb58c9bee8bf49e0c"
-        },
-        {
-          "sha": "ab186951bbf58a0c662ebc389165fa9c5a58657d",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/ab186951bbf58a0c662ebc389165fa9c5a58657d"
-        },
-        {
-          "sha": "3e7c2bf8444ae098e6b115a8bb3a613566a468f8",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/3e7c2bf8444ae098e6b115a8bb3a613566a468f8"
-        },
-        {
-          "sha": "fa3ac62befe3d58ba7ffe07676370a94b44d627a",
-          "message": "Distinguish project drops from GitHub releases in public feeds",
-          "url": "https://github.com/charlie2233/atrak-website/commit/fa3ac62befe3d58ba7ffe07676370a94b44d627a"
-        },
-        {
-          "sha": "a784382e1758bb08f18e8d0186fe3e3e073a33c7",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/a784382e1758bb08f18e8d0186fe3e3e073a33c7"
-        },
-        {
-          "sha": "56c36263cf9ab5b2f7521d3d3a3b95068953d79e",
-          "message": "Repair Atrak downloads, accessible navigation, and activity reporting",
-          "url": "https://github.com/charlie2233/atrak-website/commit/56c36263cf9ab5b2f7521d3d3a3b95068953d79e"
-        },
-        {
-          "sha": "282a900c3ae691780ebf1e030192d59ca8a4e1f4",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/282a900c3ae691780ebf1e030192d59ca8a4e1f4"
-        },
-        {
-          "sha": "add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7",
-          "message": "Withdraw the obsolete HoopClips Mac installer",
-          "url": "https://github.com/charlie2233/atrak-website/commit/add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7"
-        },
-        {
-          "sha": "7a3cda47ee2405f23cedbadeb54f16880e5cb53b",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/7a3cda47ee2405f23cedbadeb54f16880e5cb53b"
-        },
-        {
-          "sha": "9dd4f9187118a0453431dd8e1725db9100cfb0c0",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/9dd4f9187118a0453431dd8e1725db9100cfb0c0"
-        },
-        {
-          "sha": "bbd6560d6f79410f978d2d8de95391126736497b",
-          "message": "Feature Inside HoopClips on the Atrak homepage (#21)\n\n* Include USAAIO participation in Charlie Han\u2019s team bio\n\n* Feature Inside HoopClips and link its website and browser editor",
-          "url": "https://github.com/charlie2233/atrak-website/commit/bbd6560d6f79410f978d2d8de95391126736497b"
-        },
-        {
-          "sha": "a3a173781bac41870d1edea990f9aa697c173c3a",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/a3a173781bac41870d1edea990f9aa697c173c3a"
-        },
-        {
-          "sha": "ca6cd13467260128afa9a9b3461527f03a1b1cf0",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/ca6cd13467260128afa9a9b3461527f03a1b1cf0"
-        },
-        {
-          "sha": "e485d184574c50ffbf5c72f8f7f2f629a6002cab",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/e485d184574c50ffbf5c72f8f7f2f629a6002cab"
-        },
-        {
-          "sha": "c3b242c8ce9f9dcae65b021e535af70bee3d7a2a",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/c3b242c8ce9f9dcae65b021e535af70bee3d7a2a"
-        },
-        {
-          "sha": "b31303261e0e394fe0e757745b8f68acac6c9e2d",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/b31303261e0e394fe0e757745b8f68acac6c9e2d"
-        },
-        {
-          "sha": "59b94a5fed411965f0e959329c0b330078505d13",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/59b94a5fed411965f0e959329c0b330078505d13"
-        },
-        {
-          "sha": "c33377b720aecd8a479bfa5ced2520d21a902b4b",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/c33377b720aecd8a479bfa5ced2520d21a902b4b"
-        },
-        {
-          "sha": "dc7a42571963f50337012bbe1229852268c541bf",
-          "message": "chore: refresh weekly log and GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/dc7a42571963f50337012bbe1229852268c541bf"
-        },
-        {
-          "sha": "d6ddc911a230dbc82caacd216f4641659e5af673",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/d6ddc911a230dbc82caacd216f4641659e5af673"
-        }
-      ]
+      "before": "d6ddc911a230dbc82caacd216f4641659e5af673"
     },
     "public": true,
     "created_at": "2026-12-01T18:30:47Z"
