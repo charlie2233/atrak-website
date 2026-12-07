@@ -35,7 +35,7 @@
     }
   },
   {
-    "id": "29346425598",
+    "id": "29384885713",
     "type": "PushEvent",
     "actor": {
       "id": 117957000,
@@ -52,12 +52,17 @@
     },
     "payload": {
       "repository_id": 1140388078,
-      "push_id": 53237351233,
-      "ref": "refs/heads/codex/hoopclips-mac-support",
-      "head": "c0d19304d390630549a87bf76ceee2391ad0103b",
-      "before": "24e05eecb708a1464f1da453c2f8fb19de4dab8d",
+      "push_id": 53336097277,
+      "ref": "refs/heads/main",
+      "head": "56c36263cf9ab5b2f7521d3d3a3b95068953d79e",
+      "before": "282a900c3ae691780ebf1e030192d59ca8a4e1f4",
       "distinct_size": 24,
       "commits": [
+        {
+          "sha": "5bb9c6bab8d07d4fd964dc081119e74116614afa",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/5bb9c6bab8d07d4fd964dc081119e74116614afa"
+        },
         {
           "sha": "8cd620912281b6e4478b698be4049d64772421d0",
           "message": "chore: update GitHub data [skip ci]",
@@ -152,13 +157,34 @@
           "sha": "c33377b720aecd8a479bfa5ced2520d21a902b4b",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/c33377b720aecd8a479bfa5ced2520d21a902b4b"
-        },
-        {
-          "sha": "dc7a42571963f50337012bbe1229852268c541bf",
-          "message": "chore: refresh weekly log and GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/dc7a42571963f50337012bbe1229852268c541bf"
         }
       ]
+    },
+    "public": true,
+    "created_at": "2026-12-05T23:10:37Z"
+  },
+  {
+    "id": "29346425598",
+    "type": "PushEvent",
+    "actor": {
+      "id": 117957000,
+      "login": "charlie2233",
+      "display_login": "charlie2233",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/charlie2233",
+      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
+    },
+    "repo": {
+      "id": 1140388078,
+      "name": "charlie2233/atrak-website",
+      "url": "https://api.github.com/repos/charlie2233/atrak-website"
+    },
+    "payload": {
+      "repository_id": 1140388078,
+      "push_id": 53237351233,
+      "ref": "refs/heads/codex/hoopclips-mac-support",
+      "head": "c0d19304d390630549a87bf76ceee2391ad0103b",
+      "before": "24e05eecb708a1464f1da453c2f8fb19de4dab8d"
     },
     "public": true,
     "created_at": "2026-12-05T03:07:08Z"
