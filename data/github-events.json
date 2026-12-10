@@ -59,6 +59,11 @@
       "distinct_size": 24,
       "commits": [
         {
+          "sha": "cf4f57745d9e3c6da8e634dc29fea4a5490f9aa5",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/cf4f57745d9e3c6da8e634dc29fea4a5490f9aa5"
+        },
+        {
           "sha": "10dac7dc044ec3e17a468a0a87033765ccdf6cce",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/10dac7dc044ec3e17a468a0a87033765ccdf6cce"
@@ -152,11 +157,6 @@
           "sha": "bbd6560d6f79410f978d2d8de95391126736497b",
           "message": "Feature Inside HoopClips on the Atrak homepage (#21)\n\n* Include USAAIO participation in Charlie Han\u2019s team bio\n\n* Feature Inside HoopClips and link its website and browser editor",
           "url": "https://github.com/charlie2233/atrak-website/commit/bbd6560d6f79410f978d2d8de95391126736497b"
-        },
-        {
-          "sha": "a3a173781bac41870d1edea990f9aa697c173c3a",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/a3a173781bac41870d1edea990f9aa697c173c3a"
         }
       ]
     },
