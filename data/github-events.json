@@ -56,8 +56,13 @@
       "ref": "refs/heads/main",
       "head": "add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7",
       "before": "7a3cda47ee2405f23cedbadeb54f16880e5cb53b",
-      "distinct_size": 24,
+      "distinct_size": 23,
       "commits": [
+        {
+          "sha": "a7bbbade4c28144f2d9715962741f5aa6d5de62a",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/a7bbbade4c28144f2d9715962741f5aa6d5de62a"
+        },
         {
           "sha": "aa73e44708b5e5e3e0972ba4ce3fd6ae6bb99438",
           "message": "chore: update GitHub data [skip ci]",
@@ -152,11 +157,6 @@
           "sha": "7a3cda47ee2405f23cedbadeb54f16880e5cb53b",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/7a3cda47ee2405f23cedbadeb54f16880e5cb53b"
-        },
-        {
-          "sha": "9dd4f9187118a0453431dd8e1725db9100cfb0c0",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/9dd4f9187118a0453431dd8e1725db9100cfb0c0"
         }
       ]
     },
