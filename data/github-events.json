@@ -21,8 +21,13 @@
       "ref": "refs/heads/main",
       "head": "add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7",
       "before": "7a3cda47ee2405f23cedbadeb54f16880e5cb53b",
-      "distinct_size": 23,
+      "distinct_size": 21,
       "commits": [
+        {
+          "sha": "9d89aae7c6dd0ae98e9399e2dae84ae49d3b6da9",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/9d89aae7c6dd0ae98e9399e2dae84ae49d3b6da9"
+        },
         {
           "sha": "8ee818bf71318a0cbeaa31c4cb05474965bd72de",
           "message": "chore: update GitHub data [skip ci]",
@@ -117,11 +122,6 @@
           "sha": "282a900c3ae691780ebf1e030192d59ca8a4e1f4",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/282a900c3ae691780ebf1e030192d59ca8a4e1f4"
-        },
-        {
-          "sha": "add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7",
-          "message": "Withdraw the obsolete HoopClips Mac installer",
-          "url": "https://github.com/charlie2233/atrak-website/commit/add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7"
         }
       ]
     },
@@ -549,32 +549,5 @@
     },
     "public": true,
     "created_at": "2026-11-17T16:06:33Z"
-  },
-  {
-    "id": "26884389417",
-    "type": "CreateEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "ref": "automation/weekly-20261110",
-      "ref_type": "branch",
-      "full_ref": "refs/heads/automation/weekly-20261110",
-      "master_branch": "main",
-      "description": null,
-      "pusher_type": "user"
-    },
-    "public": true,
-    "created_at": "2026-11-10T16:01:36Z"
   }
 ]
