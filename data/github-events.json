@@ -1,40 +1,5 @@
 [
   {
-    "type": "PushEvent",
-    "created_at": "2026-12-04T23:29:30Z",
-    "repo": {
-      "name": "charlie2233/charlie2233"
-    },
-    "payload": {
-      "ref": "refs/heads/main",
-      "before": "",
-      "head": "d67a6dcd4a425af8e7831f665278c1ea20d939d4",
-      "distinct_size": 4,
-      "commits": [
-        {
-          "sha": "d67a6dcd4a425af8e7831f665278c1ea20d939d4",
-          "message": "Include USACO Gold and USAAIO in the public introduction",
-          "url": "https://github.com/charlie2233/charlie2233/commit/d67a6dcd4a425af8e7831f665278c1ea20d939d4"
-        },
-        {
-          "sha": "489c8dff4f1c8ac9dfd71f44a82406f2c3fe1fd1",
-          "message": "Describe programming contests in general terms",
-          "url": "https://github.com/charlie2233/charlie2233/commit/489c8dff4f1c8ac9dfd71f44a82406f2c3fe1fd1"
-        },
-        {
-          "sha": "0b501c8f90f021f54968eece5f8920692e829286",
-          "message": "Link directly to the basketball clip editor",
-          "url": "https://github.com/charlie2233/charlie2233/commit/0b501c8f90f021f54968eece5f8920692e829286"
-        },
-        {
-          "sha": "5e1d5675626165fa5f00fbb1709f1de31d433415",
-          "message": "Introduce Charlie and selected Atrak projects on GitHub",
-          "url": "https://github.com/charlie2233/charlie2233/commit/5e1d5675626165fa5f00fbb1709f1de31d433415"
-        }
-      ]
-    }
-  },
-  {
     "id": "29443090420",
     "type": "PushEvent",
     "actor": {
@@ -58,6 +23,11 @@
       "before": "7a3cda47ee2405f23cedbadeb54f16880e5cb53b",
       "distinct_size": 23,
       "commits": [
+        {
+          "sha": "8ee818bf71318a0cbeaa31c4cb05474965bd72de",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/8ee818bf71318a0cbeaa31c4cb05474965bd72de"
+        },
         {
           "sha": "a7bbbade4c28144f2d9715962741f5aa6d5de62a",
           "message": "chore: update GitHub data [skip ci]",
@@ -152,11 +122,6 @@
           "sha": "add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7",
           "message": "Withdraw the obsolete HoopClips Mac installer",
           "url": "https://github.com/charlie2233/atrak-website/commit/add19cbf8fe6ba9f05d2ce31b4205b190f8aa7c7"
-        },
-        {
-          "sha": "7a3cda47ee2405f23cedbadeb54f16880e5cb53b",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/7a3cda47ee2405f23cedbadeb54f16880e5cb53b"
         }
       ]
     },
@@ -611,31 +576,5 @@
     },
     "public": true,
     "created_at": "2026-11-10T16:01:36Z"
-  },
-  {
-    "id": "26842851555",
-    "type": "PushEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "repository_id": 1140388078,
-      "push_id": 49734817284,
-      "ref": "refs/heads/automation/weekly-20261110",
-      "head": "e4b0e8f48d3670f23f78b48976401e0626c83223",
-      "before": "3206135015ff78f379adc43ea3c067fd117a13c6"
-    },
-    "public": true,
-    "created_at": "2026-11-10T16:03:36Z"
   }
 ]
