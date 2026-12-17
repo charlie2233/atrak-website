@@ -1,16 +1,21 @@
 [
   {
     "type": "PushEvent",
-    "created_at": "2026-12-16T07:25:53Z",
+    "created_at": "2026-12-16T12:08:00Z",
     "repo": {
       "name": "charlie2233/atrak-website"
     },
     "payload": {
       "ref": "refs/heads/main",
       "before": "",
-      "head": "e3e4fbe3d9076d2b0c72db6cbe7e6c9aea4170b2",
+      "head": "a6f16389c4af830ccbccdf9697a49df895e451b9",
       "distinct_size": 16,
       "commits": [
+        {
+          "sha": "a6f16389c4af830ccbccdf9697a49df895e451b9",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/a6f16389c4af830ccbccdf9697a49df895e451b9"
+        },
         {
           "sha": "e3e4fbe3d9076d2b0c72db6cbe7e6c9aea4170b2",
           "message": "chore: refresh weekly log and GitHub data [skip ci]",
@@ -85,11 +90,6 @@
           "sha": "cf4f57745d9e3c6da8e634dc29fea4a5490f9aa5",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/cf4f57745d9e3c6da8e634dc29fea4a5490f9aa5"
-        },
-        {
-          "sha": "10dac7dc044ec3e17a468a0a87033765ccdf6cce",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/10dac7dc044ec3e17a468a0a87033765ccdf6cce"
         }
       ]
     }
