@@ -1,16 +1,21 @@
 [
   {
     "type": "PushEvent",
-    "created_at": "2026-12-18T00:21:03Z",
+    "created_at": "2026-12-18T12:08:11Z",
     "repo": {
       "name": "charlie2233/atrak-website"
     },
     "payload": {
       "ref": "refs/heads/main",
       "before": "",
-      "head": "d3b86053b6e676e4a5afbb41e7316a11a3b5f836",
+      "head": "13ee9b59e1f93bc09fc0a4ccc9d3d44649e066c1",
       "distinct_size": 16,
       "commits": [
+        {
+          "sha": "13ee9b59e1f93bc09fc0a4ccc9d3d44649e066c1",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/13ee9b59e1f93bc09fc0a4ccc9d3d44649e066c1"
+        },
         {
           "sha": "d3b86053b6e676e4a5afbb41e7316a11a3b5f836",
           "message": "chore: update GitHub data [skip ci]",
@@ -85,11 +90,6 @@
           "sha": "9d89aae7c6dd0ae98e9399e2dae84ae49d3b6da9",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/9d89aae7c6dd0ae98e9399e2dae84ae49d3b6da9"
-        },
-        {
-          "sha": "8ee818bf71318a0cbeaa31c4cb05474965bd72de",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/8ee818bf71318a0cbeaa31c4cb05474965bd72de"
         }
       ]
     }
@@ -514,32 +514,5 @@
     },
     "public": true,
     "created_at": "2026-11-24T23:07:18Z"
-  },
-  {
-    "id": "27545636376",
-    "type": "CreateEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "ref": "automation/weekly-20261117",
-      "ref_type": "branch",
-      "full_ref": "refs/heads/automation/weekly-20261117",
-      "master_branch": "main",
-      "description": null,
-      "pusher_type": "user"
-    },
-    "public": true,
-    "created_at": "2026-11-17T16:06:33Z"
   }
 ]
