@@ -3352,5 +3352,70 @@
         "at": "2026-12-08T16:01:02Z"
       }
     ]
+  },
+  {
+    "weekStart": "2026-12-13",
+    "weekEnd": "2026-12-19",
+    "generatedAt": "2026-12-20T09:17:36.874Z",
+    "source": "github-weekly-automation",
+    "dateRange": "Dec 13 – 19",
+    "title": "Atrak Website carried the build week.",
+    "highlights": [
+      "Atrak Website led public activity with 16 commits across 1 push.",
+      "1 public repository was active across 1 GitHub events.",
+      "No formal GitHub release was published during this edition."
+    ],
+    "shipped": [
+      "refresh weekly log and GitHub data [skip ci]"
+    ],
+    "engineering": [
+      "1 pushes and 0 pull request updates were condensed into this edition.",
+      "Active stacks included HTML.",
+      "The snapshot is stored permanently so the edition remains available after GitHub events expire."
+    ],
+    "fixes": [],
+    "metrics": [
+      "Commits: 16",
+      "Active repos: 1",
+      "Pull requests: 0",
+      "Issues: 0",
+      "Releases: 0"
+    ],
+    "next": [
+      "Continue the Atrak Website build and publish the next visible milestone.",
+      "Review the next automated edition after Sunday refresh."
+    ],
+    "stats": {
+      "commits": 16,
+      "activeRepositories": 1,
+      "pullRequests": 0,
+      "issues": 0,
+      "pushes": 1,
+      "releases": 0,
+      "events": 1
+    },
+    "repositories": [
+      {
+        "name": "Atrak Website",
+        "fullName": "charlie2233/atrak-website",
+        "url": "https://github.com/charlie2233/atrak-website",
+        "language": "HTML",
+        "commits": 16,
+        "pushes": 1,
+        "events": 1,
+        "pullRequests": 0,
+        "issues": 0,
+        "lastAt": "2026-12-19T12:07:14.000Z"
+      }
+    ],
+    "releases": [],
+    "commitMessages": [
+      {
+        "repo": "charlie2233/atrak-website",
+        "text": "refresh weekly log and GitHub data [skip ci]",
+        "url": "https://github.com/charlie2233/atrak-website/commit/e3e4fbe3d9076d2b0c72db6cbe7e6c9aea4170b2",
+        "at": "2026-12-16T07:25:51Z"
+      }
+    ]
   }
 ]
