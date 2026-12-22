@@ -1,16 +1,21 @@
 [
   {
     "type": "PushEvent",
-    "created_at": "2026-12-21T12:08:32Z",
+    "created_at": "2026-12-22T00:20:38Z",
     "repo": {
       "name": "charlie2233/atrak-website"
     },
     "payload": {
       "ref": "refs/heads/main",
       "before": "",
-      "head": "4f275b7cd62091af21c28f00dfdc1492d67cc9aa",
+      "head": "97a3b557b0cab4c71e0fb9041c8cf8048b6abc0f",
       "distinct_size": 16,
       "commits": [
+        {
+          "sha": "97a3b557b0cab4c71e0fb9041c8cf8048b6abc0f",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/97a3b557b0cab4c71e0fb9041c8cf8048b6abc0f"
+        },
         {
           "sha": "4f275b7cd62091af21c28f00dfdc1492d67cc9aa",
           "message": "chore: update GitHub data [skip ci]",
@@ -85,11 +90,6 @@
           "sha": "4020571b9893b0262f3370abef2ef41351259c4a",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/4020571b9893b0262f3370abef2ef41351259c4a"
-        },
-        {
-          "sha": "5b5587fe0f23329836eda87649a1ffbf5ade2bff",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/5b5587fe0f23329836eda87649a1ffbf5ade2bff"
         }
       ]
     }
@@ -171,59 +171,6 @@
     },
     "public": true,
     "created_at": "2026-12-05T03:07:08Z"
-  },
-  {
-    "id": "29339731489",
-    "type": "PushEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "repository_id": 1140388078,
-      "push_id": 53230671050,
-      "ref": "refs/heads/main",
-      "head": "bbd6560d6f79410f978d2d8de95391126736497b",
-      "before": "a3a173781bac41870d1edea990f9aa697c173c3a"
-    },
-    "public": true,
-    "created_at": "2026-12-05T01:39:37Z"
-  },
-  {
-    "id": "29338338400",
-    "type": "CreateEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "ref": "publish/inside-hoopclips",
-      "ref_type": "branch",
-      "full_ref": "refs/heads/publish/inside-hoopclips",
-      "master_branch": "main",
-      "description": null,
-      "pusher_type": "user"
-    },
-    "public": true,
-    "created_at": "2026-12-05T01:38:38Z"
   },
   {
     "id": "22338525678",
@@ -316,86 +263,6 @@
     },
     "public": true,
     "created_at": "2026-12-05T01:39:10Z"
-  },
-  {
-    "id": "29057252078",
-    "type": "CreateEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "ref": "codex/hoopclips-build6-privacy-review",
-      "ref_type": "branch",
-      "full_ref": "refs/heads/codex/hoopclips-build6-privacy-review",
-      "master_branch": "main",
-      "description": null,
-      "pusher_type": "user"
-    },
-    "public": true,
-    "created_at": "2026-12-02T15:57:40Z"
-  },
-  {
-    "id": "29045168448",
-    "type": "CreateEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "ref": "codex/hoopclips-mac-support",
-      "ref_type": "branch",
-      "full_ref": "refs/heads/codex/hoopclips-mac-support",
-      "master_branch": "main",
-      "description": null,
-      "pusher_type": "user"
-    },
-    "public": true,
-    "created_at": "2026-12-02T14:42:49Z"
-  },
-  {
-    "id": "28942787682",
-    "type": "PushEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "repository_id": 1140388078,
-      "push_id": 52691993544,
-      "ref": "refs/heads/main",
-      "head": "dc7a42571963f50337012bbe1229852268c541bf",
-      "before": "d6ddc911a230dbc82caacd216f4641659e5af673"
-    },
-    "public": true,
-    "created_at": "2026-12-01T18:30:47Z"
   },
   {
     "id": "22021201780",
