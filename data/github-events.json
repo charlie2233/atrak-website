@@ -1,16 +1,21 @@
 [
   {
     "type": "PushEvent",
-    "created_at": "2026-12-21T00:24:49Z",
+    "created_at": "2026-12-21T12:08:32Z",
     "repo": {
       "name": "charlie2233/atrak-website"
     },
     "payload": {
       "ref": "refs/heads/main",
       "before": "",
-      "head": "801c78f4b1e7ddeff25a694611d8375990b9eac7",
+      "head": "4f275b7cd62091af21c28f00dfdc1492d67cc9aa",
       "distinct_size": 16,
       "commits": [
+        {
+          "sha": "4f275b7cd62091af21c28f00dfdc1492d67cc9aa",
+          "message": "chore: update GitHub data [skip ci]",
+          "url": "https://github.com/charlie2233/atrak-website/commit/4f275b7cd62091af21c28f00dfdc1492d67cc9aa"
+        },
         {
           "sha": "801c78f4b1e7ddeff25a694611d8375990b9eac7",
           "message": "chore: update GitHub data [skip ci]",
@@ -85,11 +90,6 @@
           "sha": "5b5587fe0f23329836eda87649a1ffbf5ade2bff",
           "message": "chore: update GitHub data [skip ci]",
           "url": "https://github.com/charlie2233/atrak-website/commit/5b5587fe0f23329836eda87649a1ffbf5ade2bff"
-        },
-        {
-          "sha": "3741d3349654d20a898fee817d7bfc3db9ee3f3d",
-          "message": "chore: update GitHub data [skip ci]",
-          "url": "https://github.com/charlie2233/atrak-website/commit/3741d3349654d20a898fee817d7bfc3db9ee3f3d"
         }
       ]
     }
@@ -488,31 +488,5 @@
     },
     "public": true,
     "created_at": "2026-12-02T14:43:02Z"
-  },
-  {
-    "id": "28277877702",
-    "type": "PushEvent",
-    "actor": {
-      "id": 117957000,
-      "login": "charlie2233",
-      "display_login": "charlie2233",
-      "gravatar_id": "",
-      "url": "https://api.github.com/users/charlie2233",
-      "avatar_url": "https://avatars.githubusercontent.com/u/117957000?"
-    },
-    "repo": {
-      "id": 1140388078,
-      "name": "charlie2233/atrak-website",
-      "url": "https://api.github.com/repos/charlie2233/atrak-website"
-    },
-    "payload": {
-      "repository_id": 1140388078,
-      "push_id": 51738339738,
-      "ref": "refs/heads/main",
-      "head": "15d4cec32409beec7bbcf6aacf677858ed92c3a1",
-      "before": "53c8e248f8bed9780c22a2d5f3bd872f7f507cb9"
-    },
-    "public": true,
-    "created_at": "2026-11-24T23:07:18Z"
   }
 ]
